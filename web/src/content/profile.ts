@@ -63,7 +63,7 @@ const profile = {
 	},
 	siteURL: 'https://danifer.dev',
 	email: 'danifer1695@gmail.com',
-	phone: '+33 7 80 97 67 79',
+	phone: '+33 7 59 60 55 01',
 	social: [
 		{ label: 'Portfolio', href: 'https://danifer.dev' },
 		{ label: 'GitHub', href: 'https://github.com/danifer1695' },

@@ -53,7 +53,8 @@ export const linePaths: readonly LinePath[] = [
 	{
 		id: 'professional',
 		points: [
-			{ kind: 'stop', slug: 'freelance', x: 2, y: 2, labelSide: 'n' },
+			{ kind: 'stop', slug: 'diru', x: 2, y: 0, labelSide: 'w' },
+			{ kind: 'stop', slug: 'freelance', x: 2, y: 2, labelSide: 'w' },
 			{ kind: 'stop', slug: 'readality', x: 2, y: 4, labelSide: 'w' },
 			{ kind: 'corner', x: 3, y: 5 },
 			{ kind: 'stop', slug: 'virtuos', x: 3, y: 7, labelSide: 'w' },
