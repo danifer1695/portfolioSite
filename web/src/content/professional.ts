@@ -34,6 +34,45 @@ export type Professional = Omit<ProfessionalSource, 'role' | 'mapLabel' | 'locat
 //not exported, accessed through getProfessional()
 const professional = [
 	{
+		slug: 'diru', //becomes '/professional#diru'
+		role: {
+			en: 'Software Engineer',
+			fr: 'Développeur Logiciel',
+		},
+		mapLabel: 'Diru', //how it gets displayed on the map
+		company: 'Diru',
+		location: {
+			en: 'Lille, France',
+			fr: 'Lille, France',
+		},
+		start: '2026-09',
+		end: null,
+		summary: {
+			en: [
+				'As the only full-time engineer at Diru, a fintech building web and mobile applications, I work across the whole product alongside the CTO, and I am currently contributing to a major release.',
+				'From a technical standpoint, Diru was conceived from the very beginning by the CEO with a fully AI-enhanced agentic development workflow in mind. AI agents and Codex are part of our daily development workflow, with every change going through tests and review. With the help of these tools, I turn requirements into complete workflows, from the interface to the database: shared logic across web and mobile, API endpoints, database migrations and automated tests, plus the follow-up compatibility and reliability work.',
+				'Security also plays an integral part in my decision-making. In an environment handling sensitive financial data, I work on credential boundaries between clients and backend, configuration validation and redaction of sensitive values. For this reason, it is also imperative that the code-base remains reliable and easily maintainable, so my responsibilities also include tasks such as debugging asynchronous state issues, writing regression tests and browser journeys (Playwright), and refactoring shared architecture so new features can be added without rewriting existing code.',
+				"To keep the development experience as smooth and seamless as possible, part of my job as a developer is to develop and maintain Diru's own development tools and CI workflows, and keeping onboarding documentation up to date.",
+			],
+			fr: [
+				"En tant que seul ingénieur à temps plein chez Diru, une fintech qui développe des applications web et mobiles, je travaille sur l'ensemble du produit aux côtés du CTO et je contribue actuellement à une version majeure.",
+				"Sur le plan technique, Diru a été pensée dès le départ par le CEO autour d'un workflow de développement agentique entièrement assisté par l'IA. Les agents d'IA et Codex font partie de notre quotidien, et chaque modification passe par des tests et une revue de code. Grâce à ces outils, je transforme les besoins en fonctionnalités complètes, de l'interface jusqu'à la base de données : logique partagée entre le web et le mobile, endpoints d'API, migrations de base de données et tests automatisés, ainsi que le travail de suivi en matière de compatibilité et de fiabilité.",
+				"La sécurité occupe également une place centrale dans mes décisions. Dans un environnement qui traite des données financières sensibles, je travaille sur le cloisonnement des identifiants entre les clients et le backend, la validation de la configuration et le masquage des valeurs sensibles. C'est pourquoi il est tout aussi essentiel que la base de code reste fiable et facile à maintenir : mes responsabilités incluent donc le débogage de problèmes d'état asynchrone, l'écriture de tests de régression et de parcours navigateur (Playwright), ainsi que la refactorisation de l'architecture partagée afin de pouvoir ajouter de nouvelles fonctionnalités sans réécrire le code existant.",
+				"Pour que l'expérience de développement reste aussi fluide que possible, une partie de mon travail consiste à développer et maintenir les outils de développement internes de Diru et les workflows de CI, ainsi qu'à tenir à jour la documentation d'onboarding.",
+			],
+		},
+		summary_short: {
+			en: 'Solo full-time developer at Diru, a web and mobile fintech startup. I build features end-to-end with e focus on security, proper testing, and AI-assisted workflows.',
+			fr: 'Seul développeur à temps plein chez Diru, une startup fintech web et mobile. Je développe des fonctionnalités de bout en bout, en mettant l’accent sur la sécurité, des tests rigoureux et des workflows assistés par l’IA.',
+		},
+
+		highlights: {
+			en: ['TypeScript', 'React', 'React Native', 'Node', 'Electron', 'Supabase', 'PostgreSQL', 'Clerk', 'Plaid', 'Codex'],
+			fr: ['TypeScript', 'React', 'React Native', 'Node', 'Electron', 'Supabase', 'PostgreSQL', 'Clerk', 'Plaid', 'Codex'],
+		},
+		featResume: true,
+	},
+	{
 		slug: 'readality', //becomes '/professional#readality'
 		role: {
 			en: 'Unity developer',
@@ -69,8 +108,8 @@ const professional = [
 			fr: 'Développement Full-Stack en freelance',
 		},
 		mapLabel: {
-			en: 'Freelance Full-Stack',
-			fr: 'Full-Stack freelance',
+			en: 'Freelance',
+			fr: 'Freelance',
 		}, //how it gets displayed on the map
 		company: 'Self-Employed',
 		location: {

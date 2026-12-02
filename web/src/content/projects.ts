@@ -168,8 +168,8 @@ const projects = [
 			fr: 'Moteur graphique C++ / OpenGL sur mesure',
 		},
 		mapLabel: {
-			en: 'Custom Graphics Engine',
-			fr: 'Moteur graphique sur mesure',
+			en: 'Graphics Engine',
+			fr: 'Moteur graphique',
 		},
 		summary: {
 			en: [
