@@ -24,7 +24,7 @@ export default async function ResumePage({ params }: PageProps<'/[locale]/resume
 
 	return (
 		<>
-			<Container className="space-y-4 pt-12 pb-4 print:hidden">
+			<Container className="space-y-4 py-12 print:hidden">
 				{/*Messages*/}
 				<div className="flex flex-col space-y-2">
 					{/*Warning message - WIP*/}
@@ -32,12 +32,13 @@ export default async function ResumePage({ params }: PageProps<'/[locale]/resume
 						<p>{t('temp.wip')}</p>
 					</MessageBox>
 				</div>
-
-				<div className="flex justify-center">
+			</Container>
+			<Container className="relative">
+				{/*Print Button*/}
+				<div className="flex absolute left-0 top-0 justify-center">
 					<PrintButton label={t('pages.resume.print')} />
 				</div>
-			</Container>
-			<Container>
+
 				<ResumeSheet view={view} />
 			</Container>
 		</>
