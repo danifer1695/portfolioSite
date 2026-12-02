@@ -6,7 +6,7 @@ export function ResumeSection({ section, className }: { section: ResumeSectionVi
 	const { line } = section;
 
 	return (
-		<section className={cn(' break-inside-avoid relative', className)}>
+		<section className={cn('relative', className)}>
 			{/*Big Line Icon Circle thing*/}
 			{/*<span
 				aria-hidden="true"
