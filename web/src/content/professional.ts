@@ -88,10 +88,16 @@ const professional = [
 		end: '2026-07',
 		summary: {
 			en: [
-				"Onboarded onto a production Unity/C# codebase and shipped new features independently, using Meta's XR SDK without disrupting existing architecture. Collaborated with the development team to discuss the feasibility and implementation of bug fixes and new functionalities.",
+				'During my second-to-last semester at Concordia, I took part in the Innovation Labs program, meant to introduce students to concepts and strategies that enable them to think outside the box and become successful innovators in their respective fields.',
+				'Here, I interned at one of their incubated startups - Readality - a project that aimed to enhance the experience of reading comics through Virtual Reality, by offering the user the possibility to physically immerse themselves in the worlds they were reading about, through custom environments, collectibles, and even a multiplayer mode.',
+				"I joined the team as a Unity / C# developer, where I had to learn to develop using Meta's XR SDK on a large, existing codebase. I worked closely with the other programmers on the team, the art team, and the CEO to coordinate the implementation of new features. One of the features I was personally responsible for was the animation system for the virtual book's pages, which had the extra complication that the pages had to follow the user's hand as they flipped through them. Testing, debugging, and addressing user feedback were also a huge part of my work at Readality. For instance, some users pointed out that the book's UI was not very intuitive or responsive. After looking at how the system had been designed by previous team members, we found that the UI was using a combination of Meta's and Unity's own VR components, which caused conflicts in collision and event detection. Rewiring it to use only Unity's native controllers made the interface much smoother to handle.",
+				'This was an incredibly rewarding experience, giving all interns a taste of what production work is like in the professional world. For me, it was the first time I contributed to a real production not as an artist, but as a programmer, which gave me a perspective I had not had before.',
 			],
 			fr: [
-				"J'ai pris en main une base de code Unity/C# en production et livré en autonomie de nouvelles fonctionnalités avec le Meta XR SDK, sans perturber l'architecture existante. J'ai collaboré avec l'équipe de développement pour évaluer la faisabilité et la mise en œuvre de corrections de bugs et de nouvelles fonctionnalités.",
+				"Au cours de mon avant-dernier semestre à Concordia, j'ai participé au programme Innovation Labs, qui vise à initier les étudiants à des concepts et à des stratégies pour sortir des sentiers battus et devenir des innovateurs accomplis dans leurs domaines respectifs.",
+				"Dans ce cadre, j'ai effectué un stage au sein de l'une des startups incubées par le programme, Readality. Ce projet visait à enrichir la lecture de bandes dessinées grâce à la réalité virtuelle, en offrant à l'utilisateur la possibilité de s'immerger physiquement dans les univers qu'il lisait, à travers des environnements sur mesure, des objets à collectionner et même un mode multijoueur.",
+				"J'ai rejoint l'équipe en tant que développeur Unity / C#, où j'ai dû apprendre à développer avec le Meta XR SDK sur une base de code existante et volumineuse. J'ai travaillé en étroite collaboration avec les autres programmeurs, l'équipe artistique et le CEO pour coordonner la mise en œuvre de nouvelles fonctionnalités. J'ai notamment été responsable du système d'animation des pages du livre virtuel, avec une difficulté supplémentaire - les pages devaient suivre la main de l'utilisateur lorsqu'il les tournait. Les tests, le débogage et la prise en compte des retours des utilisateurs ont également représenté une part importante de mon travail chez Readality. Par exemple, certains utilisateurs ont signalé que l'interface du livre manquait d'intuitivité et de réactivité. En examinant la conception du système par les anciens membres de l'équipe, nous avons découvert que l'interface combinait les composants VR de Meta et ceux de Unity, ce qui provoquait des conflits dans la détection des collisions et des événements. En la reconfigurant pour n'utiliser que les contrôleurs natifs de Unity, nous avons rendu l'interface beaucoup plus fluide.",
+				"Cette expérience a été extrêmement enrichissante et a permis à tous les stagiaires de découvrir concrètement le travail en production dans le monde professionnel. Pour ma part, c'était la première fois que je contribuais à une véritable production non pas en tant qu'artiste, mais en tant que programmeur, ce qui m'a ouvert une perspective que je n'avais jamais eue auparavant.",
 			],
 		},
 		summary_short: {
@@ -134,7 +140,7 @@ const professional = [
 			en: ['Frontend', 'Backend', 'Migration', 'Agentic Development'],
 			fr: ['Frontend', 'Backend', 'Migration', 'Développement agentique'],
 		},
-		featResume: true,
+		featResume: false,
 	},
 	{
 		slug: 'virtuos', //becomes '/professional#readality'
