@@ -31,7 +31,7 @@ export function ResumeEntry({ entry, skillLines, crossesHeading }: ResumeEntryPr
 
 			<div className="flex min-h-[18px] items-baseline justify-between gap-4">
 				<div className="font-medium">
-					<h3 className="inline text-[14.5px] font-bold text-resume-blue">{entry.title}</h3>
+					<h3 className="inline text-[14.5px] font-bold text-metroBlue">{entry.title}</h3>
 					{` · ${place}`}
 					{entry.links?.map((link) => (
 						<Fragment key={link.href}>
@@ -42,9 +42,9 @@ export function ResumeEntry({ entry, skillLines, crossesHeading }: ResumeEntryPr
 						</Fragment>
 					))}
 				</div>
-				<p className="shrink-0 font-semibold text-resume-blue">{entry.period}</p>
+				<p className="shrink-0 font-semibold text-metroBlue">{entry.period}</p>
 			</div>
-			{entry.tech && <p className="font-semibold text-[#4a5278]">{entry.tech.join(', ')}</p>}
+			{entry.tech && <p className="font-semibold text-ink-muted">{entry.tech.join(', ')}</p>}
 			{entry.description && <p>{entry.description}</p>}
 		</li>
 	);

@@ -16,7 +16,7 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
 	const profile = getProfile(locale);
 
 	return (
-		<header className="sticky top-0 z-50 text-white bg-metroBlue print:hidden">
+		<header className="sticky top-0 z-50 text-white bg-metroBlue [--focus-ring:var(--accent)] print:hidden">
 			<Container
 				className="
 				flex

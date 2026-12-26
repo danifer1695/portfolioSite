@@ -12,11 +12,12 @@ export type Line = {
 };
 
 //Record<LineId, Line> forces an entry for every id.
+//Hover darkens the color instead of fading it: white text on a faded red or green falls below 4.5:1 contrast
 export const lines: Record<LineId, Line> = {
 	professional: {
 		code: 'W',
 		href: '/professional',
-		bgClass: 'bg-line-p hover:bg-line-p/70',
+		bgClass: 'bg-line-p hover:bg-[color-mix(in_srgb,var(--line-p),black_15%)]',
 		borderClass: 'border-line-p',
 		fillClass: 'fill-line-p',
 		textClass: 'text-white',
@@ -25,7 +26,7 @@ export const lines: Record<LineId, Line> = {
 	academics: {
 		code: 'A',
 		href: '/academics',
-		bgClass: 'bg-line-a hover:bg-line-a/70',
+		bgClass: 'bg-line-a hover:bg-[color-mix(in_srgb,var(--line-a),black_15%)]',
 		borderClass: 'border-line-a',
 		fillClass: 'fill-line-a',
 		textClass: 'text-white',
@@ -34,7 +35,7 @@ export const lines: Record<LineId, Line> = {
 	technical: {
 		code: 'P',
 		href: '/technical',
-		bgClass: 'bg-line-t hover:bg-line-t/70',
+		bgClass: 'bg-line-t hover:bg-[color-mix(in_srgb,var(--line-t),black_15%)]',
 		borderClass: 'border-line-t',
 		fillClass: 'fill-line-t',
 		textClass: 'text-black',

@@ -17,7 +17,7 @@ export function SkipLink() {
 				focus:bg-accent
 				focus:px-4
 				focus:py-2
-				focus:text-accent-foreground
+				focus:text-black
 			"
 		>
 			Skip to Content

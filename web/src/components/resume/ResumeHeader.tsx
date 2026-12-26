@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import type { ResumeView } from '@/content/resume-view';
+import { cn } from '@/lib/cn';
+import { focusRing } from '@/lib/styles';
 
 export function ResumeHeader({ view }: { view: ResumeView }) {
 	const t = useTranslations('pages.home');
 
 	return (
-		<header className="relative h-31 bg-resume-blue text-white">
+		<header className="relative h-31 bg-metroBlue text-white [--focus-ring:var(--accent)]">
 			<Image
 				src={view.photo.src}
 				width={view.photo.width}
@@ -26,7 +28,7 @@ export function ResumeHeader({ view }: { view: ResumeView }) {
 				{view.contacts.map((contact) => (
 					<li key={contact.href}>
 						<span className="sr-only">{contact.label}: </span>
-						<a href={contact.href} className="underline-offset-2 hover:underline">
+						<a href={contact.href} className={cn('underline-offset-2 hover:underline', focusRing)}>
 							{contact.text}
 						</a>
 					</li>
