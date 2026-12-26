@@ -130,7 +130,7 @@ Done (#28):
 **Open items (must fix):**
 
 1. `content/map-view.ts`: `href: \`${locale}…\``is missing the leading`/`, so it's a relative URL and breaks under `/en/`.
-2. Dates are always English: the hard-coded `'en'` in `formatPeriod` calls in `app/[locale]/professional/page.tsx`, `academics/page.tsx`, and `const LOCALE = 'en'` in `resume-view.ts`. Add the test `formatMonth('2025-09','fr') === 'sept. 2025'`.
+2. ✅ Done: dates follow the page's locale. Every `formatPeriod` call outside the tests now gets `locale`, and `format.test.ts` checks `formatMonth('2025-09', 'fr') === 'sept. 2025'`.
 3. `app/[locale]/layout.tsx`: `generateMetadata` ignores the locale (untranslated title template and description); the layout duplicates `initLocale` logic.
 
 **Open items (finish M8):**

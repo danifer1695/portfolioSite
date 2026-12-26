@@ -5,6 +5,10 @@ describe('formatMonth', () => {
 	it('reads YYY-MM in the right order', () => {
 		expect(formatMonth('2025-09', 'en')).toBe('Sep 2025');
 	});
+
+	it('uses French month names', () => {
+		expect(formatMonth('2025-09', 'fr')).toBe('sept. 2025');
+	});
 });
 
 describe('formatPeriod', () => {
