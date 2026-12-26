@@ -95,7 +95,7 @@ Built in phases following a plan approved by the owner (AGENTS.md required a pla
 
 - `content/resume-view.ts` (`getResumeView()` view model; `entriesByLine: Record<LineId, …>`).
 - `components/resume/`: `ResumeSheet` (an A4 "paper" with fixed light colors), `ResumeSection` (line badge + colored rule), `PrintButton` (client, `window.print()`).
-- Print rules: `@page { size: A4; margin: 12mm }`, `print:hidden` on header/footer/skip link, light tokens forced in `@media print`, `[print-color-adjust:exact]` on colored accents, `break-inside-avoid` on entries.
+- Print rules: `@page { size: A4; margin: 4mm }`, `print:hidden` on header/footer/skip link, light tokens forced in `@media print`, `[print-color-adjust:exact]` on colored accents, `break-inside-avoid` on entries.
 - Known issue: in `globals.css`, the `<details>` animation and `interpolate-size` were placed inside `@media (prefers-color-scheme: dark)` instead of `(prefers-reduced-motion: no-preference)`, so they **only animate in dark mode**. `--muted-line` isn't overridden for print.
 
 ## M7: Contact page, form and backend ✅

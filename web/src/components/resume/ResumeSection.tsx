@@ -37,6 +37,7 @@ export function ResumeSection({ section, className }: { section: ResumeSectionVi
 				rounded-full
 				text-neutral-500
 				[print-color-adjust:exact]
+				break-after-avoid
 				`,
 					line.bgClass,
 					line.textClass,

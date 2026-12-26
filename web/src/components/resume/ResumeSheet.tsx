@@ -13,15 +13,11 @@ export function ResumeSheet({ view }: { view: ResumeView }) {
 	return (
 		<article
 			className="
-				mx-auto
-				w-full
-				max-w-[210mm]
+				resume-sheet
 				bg-white
 				text-sm
 				text-neutral-900
 				shadow-lg
-				print:max-w-none
-				print:p-0
 				print:shadow-none
 		"
 		>

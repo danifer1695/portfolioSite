@@ -1,4 +1,5 @@
 import { PrintButton } from '@/components/resume/PrintButton';
+import { ResumeScaler } from '@/components/resume/ResumeScaler';
 import { ResumeSheet } from '@/components/resume/ResumeSheet';
 import { Container } from '@/components/ui/container';
 import { getResumeView } from '@/content/resume-view';
@@ -10,7 +11,7 @@ import { alternatesFor } from '@/i18n/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/resume'>): Promise<Metadata> {
 	const locale = await initLocale(params);
-	const t = await getTranslations({ locale, namespace: 'pages.professional' });
+	const t = await getTranslations({ locale, namespace: 'pages.resume' });
 	return {
 		title: t('title'),
 		alternates: alternatesFor('/resume', locale),
@@ -33,13 +34,13 @@ export default async function ResumePage({ params }: PageProps<'/[locale]/resume
 					</MessageBox>
 				</div>
 			</Container>
-			<Container className="relative">
-				{/*Print Button*/}
-				<div className="flex absolute left-0 top-0 justify-center">
+			<Container className="print:max-w-none print:p-0">
+				<div className="relative">
 					<PrintButton label={t('pages.resume.print')} />
+					<ResumeScaler>
+						<ResumeSheet view={view} />
+					</ResumeScaler>
 				</div>
-
-				<ResumeSheet view={view} />
 			</Container>
 		</>
 	);

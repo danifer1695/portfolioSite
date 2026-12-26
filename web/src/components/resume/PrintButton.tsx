@@ -5,8 +5,25 @@ import { Button } from '../ui/button';
 
 export function PrintButton({ label }: { label: string }) {
 	return (
-		<Button onClick={() => window.print()} className="px-12 text-2xl text-white w-min-0 print:hidden">
-			<Printer color="white" size={40} />
+		<Button
+			onClick={() => window.print()}
+			aria-label={label}
+			//Centered on the sheet's corner. The 12px minimum keeps it on screen when the sheet fills the width,
+			//and the raised position on small screens keeps it off the photo
+			className="
+				absolute
+				left-[max(12px,calc(50%-105mm))]
+				-top-2
+				z-10
+				size-12
+				-translate-1/2
+				p-0
+				print:hidden
+				md:top-0
+				md:size-14
+			"
+		>
+			<Printer color="white" size={28} />
 		</Button>
 	);
 }
