@@ -1,5 +1,6 @@
 import { Text, TextList, tr, trList } from '@/i18n/i18n';
 import type { GalleryImage } from './media';
+import type { SkillLineId } from './skill-lines';
 import { Locale } from '@/i18n/routings';
 
 //Text type: strings that might need translation.
@@ -15,10 +16,11 @@ export type ProfessionalSource = {
 	end: string | null; //null means current position
 	summary: TextList; //the first paragraph is also the CV and home map card text when there is no summary_short
 	summary_short?: Text; //CV and home map card
-	tech?: readonly string[]; //pills on the line page, before highlights
+	tech?: readonly string[]; //CV, and pills on the line page before highlights
 	images?: GalleryImage[];
 	highlights: TextList; //pills on the line page
 	featResume: boolean; //true lists the entry on the CV. That page is full, so adding one usually means hiding another
+	skillLines: readonly [SkillLineId, ...SkillLineId[]]; //lines that stop at this entry on the CV, at least one
 };
 
 //Page receives: version of ProfessionalSource with no Text or TextList types
@@ -74,6 +76,7 @@ const professional = [
 		tech: ['TypeScript', 'React', 'React Native', 'Node.js', 'Electron', 'Supabase', 'PostgreSQL', 'Plaid', 'Playwright', 'Codex'],
 		highlights: [],
 		featResume: true,
+		skillLines: ['web'],
 	},
 	{
 		slug: 'readality', //becomes '/professional#readality'
@@ -111,6 +114,7 @@ const professional = [
 		tech: ['C#', 'Unity', 'Meta XR SDK'],
 		highlights: [],
 		featResume: true,
+		skillLines: ['games'],
 	},
 	{
 		slug: 'freelance', //becomes '/professional#readality'
@@ -142,6 +146,7 @@ const professional = [
 			fr: ['Frontend', 'Backend', 'Migration', 'Développement agentique'],
 		},
 		featResume: true,
+		skillLines: ['web'],
 	},
 	{
 		slug: 'virtuos', //becomes '/professional#readality'
@@ -166,6 +171,7 @@ const professional = [
 			fr: ['Conception visuelle', 'Peinture numérique', 'Modélisation 3D', 'Illustration'],
 		},
 		featResume: true,
+		skillLines: ['art'],
 	},
 	{
 		slug: 'kabam', //becomes '/professional#readality'
@@ -190,6 +196,7 @@ const professional = [
 			fr: ['Conception visuelle', 'Peinture numérique', 'UI', "Production d'assets 2D", 'Direction artistique'],
 		},
 		featResume: true,
+		skillLines: ['art'],
 	},
 	{
 		slug: 'microsoft', //becomes '/professional#readality'
@@ -223,6 +230,7 @@ const professional = [
 			fr: ['QA', 'Localisation', 'Traduction'],
 		},
 		featResume: false,
+		skillLines: ['web'], //localization QA fits none of the lines. Harmless while hidden from the CV
 	},
 	{
 		slug: 'ta',
@@ -259,6 +267,7 @@ const professional = [
 			fr: ['Enseignement', 'Concept Art', 'Illustration'],
 		},
 		featResume: false,
+		skillLines: ['art'],
 	},
 ] as const satisfies readonly ProfessionalSource[];
 

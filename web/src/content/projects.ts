@@ -1,21 +1,24 @@
 import { tr, trList, type Text, type TextList } from '@/i18n/i18n';
 import type { GalleryImage } from './media';
+import type { SkillLineId } from './skill-lines';
 import { Locale } from '@/i18n/routings';
 
 export type ProjectSource = {
 	slug: string;
 	title: Text;
-	tagline: Text; //shown after the title, as 'title - tagline'
+	tagline: Text; //shown after the title on the CV, the line page and the home map card
 	mapLabel?: Text;
 	summary: TextList;
 	summary_short: Text; //CV and home map card
-	tech: readonly string[];
+	tech: readonly string[]; //CV, and subtitle on the line page
 	year: string;
 	featured: boolean;
 	links?: readonly { label: Text; href: string }[];
 	images?: GalleryImage[];
 	highlights: TextList; //pills on the line page
 	featResume: boolean; //true lists the entry on the CV. That page is full, so adding one usually means hiding another
+	skillLines: readonly [SkillLineId, ...SkillLineId[]]; //lines that stop at this entry on the CV, at least one
+	resumeOrder: number; //position on the CV, lowest first. Other pages sort by year
 };
 
 export type Project = Omit<ProjectSource, 'title' | 'tagline' | 'mapLabel' | 'summary' | 'summary_short' | 'links' | 'highlights'> & {
@@ -64,6 +67,8 @@ const projects = [
 			fr: ['Développement Full-Stack', 'Développé en solo', 'Workflow assisté par IA'],
 		},
 		featResume: false,
+		skillLines: ['web'],
+		resumeOrder: 4,
 	},
 	{
 		slug: 'shirabeyou',
@@ -131,6 +136,8 @@ const projects = [
 			fr: ['Développé en solo', 'Développement Full-Stack', 'Publié sur le Chrome Web Store'],
 		},
 		featResume: true,
+		skillLines: ['web'],
+		resumeOrder: 1,
 	},
 	{
 		slug: 'snake',
@@ -156,7 +163,7 @@ const projects = [
 		},
 		summary_short: {
 			en: 'Reworked an outdated Java codebase into a modern arcade game with local leaderboards. Led game logic and graphics.',
-			fr: 'Refonte d’une base de code Java obsolète en jeu d’arcade avec classements locaux. Responsable du gameplay et du rendu.',
+			fr: 'Refonte d’un code Java obsolète en jeu d’arcade avec classements locaux. Responsable du gameplay et du rendu.',
 		},
 		images: [
 			{
@@ -177,6 +184,8 @@ const projects = [
 			fr: ['Développement graphique 2D', 'Game design', 'Travail sur une base de code existante', "Projet d'équipe"],
 		},
 		featResume: true,
+		skillLines: ['cs', 'games'],
+		resumeOrder: 3,
 	},
 	{
 		slug: 'graphics',
@@ -233,6 +242,8 @@ const projects = [
 			fr: ['Programmation graphique', 'Programmation de shaders', 'Développé en solo', 'Autodidacte'],
 		},
 		featResume: true,
+		skillLines: ['games'],
+		resumeOrder: 2,
 	},
 ] as const satisfies readonly ProjectSource[];
 

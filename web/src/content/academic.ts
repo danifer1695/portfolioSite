@@ -1,5 +1,6 @@
 import { tr, trList, type Text, type TextList } from '@/i18n/i18n';
 import { GalleryImage } from './media';
+import type { SkillLineId } from './skill-lines';
 import { Locale } from '@/i18n/routings';
 
 export type AcademicSource = {
@@ -15,6 +16,7 @@ export type AcademicSource = {
 	images?: GalleryImage[];
 	highlights: TextList; //pills on the line page
 	featResume: boolean; //true lists the entry on the CV. That page is full, so adding one usually means hiding another
+	skillLines: readonly [SkillLineId, ...SkillLineId[]]; //lines that stop at this entry on the CV, at least one
 };
 
 export type Academic = Omit<AcademicSource, 'title' | 'mapLabel' | 'location' | 'summary' | 'summary_short' | 'highlights'> & {
@@ -94,6 +96,7 @@ const academic = [
 			],
 		},
 		featResume: true,
+		skillLines: ['cs'],
 	},
 	{
 		slug: 'syn-2018',
@@ -125,6 +128,7 @@ const academic = [
 			fr: ['Concept art', 'Illustration', 'Développement de jeux', 'Développement visuel', 'Art 3D', 'Blender'],
 		},
 		featResume: true,
+		skillLines: ['art'],
 	},
 	{
 		slug: 'focalpoint',
@@ -160,6 +164,7 @@ const academic = [
 			fr: ['Concept art', 'Illustration', 'Conception d’environnements'],
 		},
 		featResume: false,
+		skillLines: ['art'],
 	},
 	{
 		slug: 'digipen-2013',
@@ -193,6 +198,7 @@ const academic = [
 			fr: ['Animation 2D', 'Animation 3D', 'Concept art', 'Art 3D', 'Développement de jeux'],
 		},
 		featResume: true,
+		skillLines: ['art'],
 	},
 	{
 		slug: 'parsons-2013',
@@ -228,6 +234,7 @@ const academic = [
 			fr: ['Dessin', 'Peinture', 'Illustration', 'Art'],
 		},
 		featResume: false,
+		skillLines: ['art'],
 	},
 ] as const satisfies readonly AcademicSource[];
 
