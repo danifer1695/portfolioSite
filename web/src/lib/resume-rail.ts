@@ -3,17 +3,20 @@ import { toRoundPathData } from './map-geometry';
 //The rail is the bundle of skill lines that runs down the CV's left margin.
 //Vocabulary:
 // - skill line: a colored line. Unrelated to LineId in content/lines.ts, which means a section of the site
-// - lane: a vertical position in the margin
+// - lane: one of the vertical tracks in the margin, counted left to right
 // - platform: the rightmost lane, or lanes when several lines stop together. Stations sit there
 // - switch: the piece of a row where lines change lanes
 
 //Sizes in px, measured in the original PDF. Its page is as wide as the sheet
 export const RAIL_LEFT = 45; //from the sheet's left edge to the leftmost lane
 export const RAIL_WIDTH = 45; //from the leftmost lane to the platform
+//The white panel and its text start right of the platform, so they follow when the rail gets wider
+export const PANEL_LEFT = RAIL_LEFT + RAIL_WIDTH + 18;
+export const TEXT_LEFT = PANEL_LEFT + 14;
 export const LINE_WIDTH = 8;
 export const OUTLINE_WIDTH = 11; //the white edge that separates lines where they cross
 export const STATION_Y = 8.5; //from the row's top to the middle of its station
-export const BADGE_SIZE = 22; //with its white edge
+export const BADGE_SIZE = 22; //must match what Station draws: 19px plus a 1.5px white ring on each side
 export const HEADING_HEIGHT = 30;
 
 const WIDE_GAP = 22.5; //between lanes, when there is room
@@ -40,18 +43,18 @@ export function buildRail<Id extends string>(stops: readonly (readonly Id[])[], 
 
 	for (const [row, stop] of stops.entries()) {
 		const live = previous.filter((id) => nextStop(id, row) !== -1); //drop lines past their last stop
-		const boarding = live.filter((id) => stop.includes(id));
+		const stopping = live.filter((id) => stop.includes(id));
 		//was at a station in the row above, but is not in this one (row 0 has no row above)
 		const leaving = live.filter((id) => !stop.includes(id) && stops[row - 1]?.includes(id));
-		const waiting = live.filter((id) => !stop.includes(id) && !leaving.includes(id));
+		const others = live.filter((id) => !stop.includes(id) && !leaving.includes(id));
 
 		for (const id of leaving) {
-			let slot = waiting.length;
-			while (slot > 0 && nextStop(waiting[slot - 1], row) < nextStop(id, row)) slot--;
-			waiting.splice(slot, 0, id);
+			let slot = others.length;
+			while (slot > 0 && nextStop(others[slot - 1], row) < nextStop(id, row)) slot--;
+			others.splice(slot, 0, id);
 		}
 
-		previous = [...waiting, ...boarding];
+		previous = [...others, ...stopping];
 		lanesByRow.push(previous);
 	}
 

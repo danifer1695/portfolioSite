@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import type { ResumeEntryView } from '@/content/resume-view';
 import type { SkillLine } from '@/content/skill-lines';
-import { BADGE_SIZE, HEADING_HEIGHT, STATION_Y, switchHeight } from '@/lib/resume-rail';
+import { BADGE_SIZE, HEADING_HEIGHT, STATION_Y, switchHeight, TEXT_LEFT } from '@/lib/resume-rail';
 import { ExternalLink } from '../ui/externalLink';
 import { RailSegment } from './RailSegment';
 import { Station } from './Station';
@@ -22,12 +22,12 @@ export function ResumeEntry({ entry, skillLines, crossesHeading }: ResumeEntryPr
 		<li
 			//Padding, never margin, between rows: a margin would cut the lines.
 			//As wide as the sheet, because the rail counts its positions from the sheet's edge
-			className="relative break-inside-avoid pr-11 pb-3 pl-[122px]"
+			className="relative break-inside-avoid pr-11 pb-3"
 			//the switch must clear the station, even when the text is short
-			style={{ minHeight: STATION_Y + BADGE_SIZE / 2 + spaceForSwitch }}
+			style={{ paddingLeft: TEXT_LEFT, minHeight: STATION_Y + BADGE_SIZE / 2 + spaceForSwitch }}
 		>
 			<RailSegment row={rail} skillLines={skillLines} crossesHeading={crossesHeading} />
-			<Station lanes={rail.lanes} stops={entry.skillLines} skillLines={skillLines} />
+			<Station lanes={rail.lanes} stops={entry.stops} skillLines={skillLines} />
 
 			<div className="flex min-h-[18px] items-baseline justify-between gap-4">
 				<div className="font-medium">

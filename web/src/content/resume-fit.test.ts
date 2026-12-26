@@ -4,8 +4,8 @@ import { getAcademic } from './academic';
 import { getProfessional } from './professional';
 import { getProjects } from './projects';
 
-//The PDF's fullest lines hold about 120 characters, and its 14 lines of descriptions fill the page.
-//The limit is 15 because one estimate rounds up, so English is already at the limit
+//A full line holds about 120 characters, and 14 printed lines of descriptions fill the page.
+//The limit is 15 because rounding up over-counts English by one
 const CHARS_PER_LINE = 120;
 const MAX_LINES = 15;
 

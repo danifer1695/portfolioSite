@@ -1,4 +1,5 @@
 import type { ResumeView } from '@/content/resume-view';
+import { PANEL_LEFT, TEXT_LEFT } from '@/lib/resume-rail';
 import { ResumeHeader } from './ResumeHeader';
 import { ResumeSection } from './ResumeSection';
 import { ResumeSkills } from './ResumeSkills';
@@ -36,11 +37,11 @@ export function ResumeSheet({ view }: { view: ResumeView }) {
 						top-32
 						right-0
 						bottom-0
-						left-[108px]
 						-z-10
 						bg-white
 						[clip-path:polygon(0_58px,14px_44px,calc(100%-44px)_44px,100%_0,100%_100%,0_100%)]
 					"
+					style={{ left: PANEL_LEFT }}
 				/>
 
 				<ResumeSkills skillHeading={view.skillHeading} skillLines={skillLines} departure={view.departure} />
@@ -49,7 +50,9 @@ export function ResumeSheet({ view }: { view: ResumeView }) {
 				))}
 				<section>
 					<SectionTab heading={view.languageHeading} />
-					<p className="-mt-1 pr-11 pl-[122px]">{view.languages.join(', ')}</p>
+					<p className="-mt-1 pr-11" style={{ paddingLeft: TEXT_LEFT }}>
+						{view.languages.join(', ')}
+					</p>
 				</section>
 			</div>
 		</article>

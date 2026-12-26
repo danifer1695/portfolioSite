@@ -21,7 +21,7 @@ export type ResumeEntryView = {
 	tech?: readonly string[];
 	description?: string;
 	links?: readonly { label: string; href: string }[];
-	skillLines: readonly SkillLineId[]; //lines that stop at this entry
+	stops: readonly SkillLineId[]; //lines that stop at this entry
 	rail: RailRow<SkillLineId>; //every line that runs past it
 };
 
@@ -58,7 +58,7 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 	const profile = getProfile(locale);
 
 	//The rail must only see the entries that are shown, so hidden ones are dropped here
-	const entriesByLine: Record<LineId, () => readonly EntryContent[]> = {
+	const entriesBySection: Record<LineId, () => readonly EntryContent[]> = {
 		professional: () =>
 			getProfessional(locale)
 				.filter((job) => job.featResume)
@@ -70,7 +70,7 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 					period: formatPeriod(job.start, job.end, locale, present),
 					tech: job.tech,
 					description: job.summary_short ?? job.summary[0],
-					skillLines: job.skillLines,
+					stops: job.skillLines,
 				})),
 		academics: () =>
 			getAcademic(locale)
@@ -82,7 +82,7 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 					location: study.location,
 					period: formatPeriod(study.start, study.end, locale, present),
 					description: study.summary_short,
-					skillLines: study.skillLines,
+					stops: study.skillLines,
 				})),
 		technical: () =>
 			getProjects(locale)
@@ -96,17 +96,17 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 					tech: proj.tech,
 					description: proj.summary_short,
 					links: proj.links,
-					skillLines: proj.skillLines,
+					stops: proj.skillLines,
 				})),
 	};
 
 	const sections = resumeSectionOrder
-		.map((id) => ({ id, heading: t(`lines.${id}.name`), entries: entriesByLine[id]() }))
+		.map((id) => ({ id, heading: t(`lines.${id}.name`), entries: entriesBySection[id]() }))
 		.filter((section) => section.entries.length > 0);
 
 	const allEntries = sections.flatMap((section) => section.entries);
 	const { departure, rows } = buildRail(
-		allEntries.map((entry) => entry.skillLines),
+		allEntries.map((entry) => entry.stops),
 		skillLineIds.toReversed(), //the first line has the innermost arc, so it starts nearest the platform
 	);
 

@@ -91,6 +91,10 @@ describe('switchPath', () => {
 		expect(path).toMatch(/ L45 60$/);
 	});
 
+	it('moves sideways at 45°, with rounded corners', () => {
+		expect(switchPath(0, 45, 54)).toBe('M0 -6 L0 -0.5 Q0 4.5 3.536 8.036 L41.464 45.964 Q45 49.5 45 54.5 L45 60');
+	});
+
 	it('is a plain vertical when the line stays in its lane', () => {
 		expect(switchPath(15, 15, 54)).toBe('M15 -6 L15 60');
 	});

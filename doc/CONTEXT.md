@@ -111,7 +111,7 @@ Every page is pre-rendered to HTML at build time, once per locale. Consequences:
 - **No visible text hard-coded in JSX** (an owner requirement).
 - **Getters are the seams:** content arrays are private, and only `getX(locale)` is exported. Getters sort, resolve `Text` with `tr`/`trList`, and return a plain resolved type (`Source` type for authoring vs output type for pages, derived with `Omit<> & {}`).
 - **View models** resolve everything a complex component needs: `getMapView(locale)` → `MapView`, `getResumeView(locale)` (async) → `ResumeView`. Components then only draw.
-- **Adapters:** each line page maps its own data into the generic `Stop` type for `LinePage`. The same idea is behind `entriesByLine` in `resume-view.ts`.
+- **Adapters:** each line page maps its own data into the generic `Stop` type for `LinePage`. The same idea is behind `entriesBySection` in `resume-view.ts`.
 - **Dates are stored raw** (`'YYYY-MM'`, `end: null` = current) and formatted at display time with `Intl.DateTimeFormat` (`lib/format.ts`, UTC to avoid off-by-one months).
 
 ### 5.3 Dependency direction
@@ -203,7 +203,7 @@ Everything else is a Server Component, rendered to HTML at build time.
 
 - **Branches:** `type/short-description` (`feat/`, `fix/`, `chore/`, `docs/`; milestone branches like `m8/localization`). Commit messages use Conventional Commits (`feat(web): …`). One PR per milestone or sub-milestone; never push to `main`.
 - **Tailwind:** always write **complete class names** (`'bg-line-p'`, never `` `bg-line-${x}` ``), and use lookup objects/records to choose classes. Line-related classes are typed as literal unions in `lines.ts`.
-- **`Record<Id, …>`** is used deliberately for exhaustiveness (`lines`, `entriesByLine`, `labelPlacement`, `Text` per locale): adding a new id forces every place to handle it.
+- **`Record<Id, …>`** is used deliberately for exhaustiveness (`lines`, `entriesBySection`, `labelPlacement`, `Text` per locale): adding a new id forces every place to handle it.
 - **`as const satisfies readonly T[]`** for content arrays; getters return the widened type.
 - **Use `import type`** for type-only imports (several places still miss it; fix when touched).
 - **Tests:** test pure logic (`format`, `map-geometry`) and **data contracts** (`map.test.ts`, `media.test.ts`, `messages.test.ts`). Prove new tests can fail by breaking the data once.

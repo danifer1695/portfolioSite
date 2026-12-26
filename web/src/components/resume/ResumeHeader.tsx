@@ -21,7 +21,7 @@ export function ResumeHeader({ view }: { view: ResumeView }) {
 				<p className="text-xs leading-4">{view.intro}</p>
 			</div>
 
-			<ul className="absolute top-[13px] left-[602px] font-medium">
+			<ul className="absolute top-[13px] left-[596px] font-medium">
 				<li>{`${view.location} · ${view.citizenship}`}</li>
 				{view.contacts.map((contact) => (
 					<li key={contact.href}>

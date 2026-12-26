@@ -2,10 +2,14 @@ import { tr, trList, type Text, type TextList } from '@/i18n/i18n';
 import type { Locale } from '@/i18n/routings';
 
 //The CV's colored lines. Each one stops at every entry that used its skills.
-//Order matters: it sets the columns of the Skills block, the starting lanes (reversed), and which line is painted on top (the last).
+//Order matters: it sets the starting lanes (reversed) and which line is painted on top (the last).
+//It must match the left-to-right order of the columns in ResumeSkills, or the arcs would cross.
 //
-//To add a skill line: add its id and record here, a color token in globals.css and a column in ResumeSkills.
-//Then widen RAIL_WIDTH in lib/resume-rail.ts so that lines don't touch, and update its tests.
+//To add a skill line:
+// 1. add its id and record here, and a color token in globals.css
+// 2. give it a column in ResumeSkills, and move the others to make room
+// 3. widen RAIL_WIDTH in lib/resume-rail.ts by 15px, the gap between lanes, and update its tests
+// 4. add the id to the 'skillLines' of the entries that used it
 export const skillLineIds = ['web', 'games', 'cs', 'art'] as const;
 export type SkillLineId = (typeof skillLineIds)[number];
 
