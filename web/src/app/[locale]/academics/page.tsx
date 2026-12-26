@@ -24,7 +24,7 @@ export default async function AcademicsPage({ params }: PageProps<'/[locale]/aca
 		slug: study.slug,
 		title: study.title,
 		subtitle: study.institution,
-		period: formatPeriod(study.start, study.end, 'en', t('common.present')),
+		period: formatPeriod(study.start, study.end, locale, t('common.present')),
 		summary: study.summary,
 		highlights: study.highlights,
 		images: study.images ?? [], //pass an empty array if images are empty

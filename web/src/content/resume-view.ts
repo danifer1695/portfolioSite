@@ -43,8 +43,6 @@ export type ResumeView = {
 	languages: readonly string[];
 };
 
-const LOCALE = 'en';
-
 //remove https and www to make links readable on paper
 const displayURL = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '');
 
@@ -60,7 +58,7 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 				title: job.role,
 				subtitle: job.company,
 				location: job.location,
-				period: formatPeriod(job.start, job.end, LOCALE, present),
+				period: formatPeriod(job.start, job.end, locale, present),
 				description: job.summary_short ?? job.summary[0],
 				points: job.highlights,
 				features: job.featResume,
@@ -71,7 +69,7 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 				title: study.title,
 				subtitle: study.institution,
 				location: study.location,
-				period: formatPeriod(study.start, study.end, LOCALE, present),
+				period: formatPeriod(study.start, study.end, locale, present),
 				description: study.summary_short,
 				points: study.highlights,
 				features: study.featResume,
