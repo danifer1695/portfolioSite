@@ -80,3 +80,6 @@ This page will contain my contact information, along with a contact form whose b
 
 This page will format all of the above information into one single page, laid out into a printable professional resume (printable meaning with dimensions appropriate for printing through ctrl-p. This page is still in HTML-format)
 Visually, this page should be coherent with the language of the rest of the site.
+
+It is laid out as a metro map on a single A4 page, in English and in French. Four colored skill lines (Web & mobile, Games & 3D, Computer science, Art & design) start at the Skills block, run down the left margin and stop at every job, project and degree that used those skills.
+The lines are built automatically from the content files. On phones, the whole page is scaled down.
