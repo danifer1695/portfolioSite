@@ -13,7 +13,11 @@ describe('formatMonth', () => {
 
 describe('formatPeriod', () => {
 	it('uses the present label when end is null', () => {
-		expect(formatPeriod('2026-08', null, 'en', 'Present')).toBe('Aug 2026 - Present');
+		expect(formatPeriod('2026-08', null, 'en', 'Present')).toBe('Aug 2026 – Present');
+	});
+
+	it('joins both dates with an en dash', () => {
+		expect(formatPeriod('2020-01', '2022-01', 'en', 'Present')).toBe('Jan 2020 – Jan 2022');
 	});
 });
 
