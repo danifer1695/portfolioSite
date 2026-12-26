@@ -11,7 +11,7 @@ export function LocaleSwitcher() {
 	const pathname = usePathname(); //without the locale: '/professional'
 
 	return (
-		<ul className="flex gap-2 text-sm">
+		<ul className="flex gap-1 text-sm">
 			{routing.locales.map((locale) => (
 				<li key={locale}>
 					<a
@@ -19,7 +19,7 @@ export function LocaleSwitcher() {
 						hrefLang={locale}
 						lang={locale}
 						aria-current={locale === current ? 'true' : undefined}
-						className={cn('uppercase underline-offset-4 hover:underline', locale === current && 'font-bold underline', focusRing)}
+						className={cn('block p-1 uppercase underline-offset-4 hover:underline', locale === current && 'font-bold underline', focusRing)}
 					>
 						{locale}
 					</a>

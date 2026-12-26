@@ -15,7 +15,7 @@ export function NavLink({ href, /*dotClass, */ children }: Props) {
 			href={href}
 			aria-current={isActive ? 'page' : undefined}
 			className={cn(
-				'flex text-md md:text-lg items-center gap-2 underline-offset-4 hover:underline',
+				'flex text-xs sm:text-base lg:text-lg items-center gap-2 underline-offset-4 hover:underline',
 				isActive && 'font-semibold underline',
 				focusRing,
 			)}

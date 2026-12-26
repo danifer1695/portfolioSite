@@ -16,7 +16,7 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
 	const profile = getProfile(locale);
 
 	return (
-		<header className="sticky top-0 z-50 text-white bg-metroBlue relative print:hidden">
+		<header className="sticky top-0 z-50 text-white bg-metroBlue print:hidden">
 			<Container
 				className="
 				flex
@@ -26,7 +26,8 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
 				justify-between
 				gap-x-6
 				gap-y-2
-				py-3
+				py-2
+				lg:py-3
 			"
 			>
 				{/*Personal logo - link to home page*/}
@@ -34,12 +35,15 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
 					<span
 						className="
 						flex
-						size-18
+						size-12
+						lg:size-18
 						items-center
 						justify-center
-						text-3xl
+						text-xl
+						lg:text-3xl
 						rounded-full
-						border-6
+						border-4
+						lg:border-6
 						border-white
 						font-bold
 					"
@@ -48,15 +52,15 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
 					</span>
 				</Link>
 
-				{/*Navigation items*/}
-				<nav aria-label="Main">
+				{/*Navigation items: a second row below lg, where they do not fit beside the controls*/}
+				<nav aria-label="Main" className="order-last w-full lg:order-none lg:w-auto">
 					<ul
 						className="
 						flex
 						items-center
-						gap-x-5
-						gap-y-4
-						text-sm"
+						justify-between
+						gap-x-3
+						lg:gap-x-5"
 					>
 						{nav.map((item) => (
 							<li key={item.href}>
@@ -68,16 +72,14 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
 					</ul>
 				</nav>
 
-				<LinkButton variant="primary" href="/resume" className="hidden md:flex">
-					{t('pages.resume.title')}
-				</LinkButton>
+				<div className="flex items-center gap-4">
+					<LinkButton variant="primary" href="/resume">
+						{t('pages.resume.title')}
+					</LinkButton>
+					<ThemeToggle />
+					<LocaleSwitcher />
+				</div>
 			</Container>
-
-			{/*Settings: Left-side elemets*/}
-			<div className="hidden md:flex md:flex-row justify-between gap-8 py-3 px-8 absolute right-4 top-1/2 -translate-y-1/2">
-				<ThemeToggle />
-				<LocaleSwitcher />
-			</div>
 		</header>
 	);
 }
