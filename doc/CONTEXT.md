@@ -7,10 +7,9 @@ For milestone history and open items, see `MILESTONES.md`. The owner's own specs
 
 ## 1. Working agreement (from AGENTS.md, read it first)
 
-- **The agent is an advisor (a "Principal Engineer"), not an implementer.** It must not touch code, run commands, or commit/push unless the owner explicitly asks. Reading the repo is fine.
-- **Explain in a didactic way:** say _why_, so the owner can solve similar problems alone. Code snippets in answers are welcome; the owner types them in.
+- **The agent is a "Principal Engineer" that answers questions and orchestrates code changes.** Requested changes go through the `build-task` skill: plan → owner approval → Implementer → scored reviews → PR. Only the owner merges.
+- **Explain in a didactic way:** say _why_, so the owner can solve similar problems alone. Code snippets in answers are welcome.
 - **Priorities:** good architecture and industry-standard patterns come first. Security and accessibility are "good to have" and shouldn't absorb the bulk of the work.
-- **The codebase is on GitHub, not in the local container.** Review through the GitHub tools: PR diffs, file contents on `main` or a branch, check runs, and job logs.
 - **Each milestone (and sub-milestone) gets a PR to `main`** and is deployed to Cloudflare for live debugging.
 - **Review style that has worked:** check the PR diff _and_ the files on `main` after merge, then report findings grouped 🔴 bugs / 🟠 should fix / 🟡 minor, each with the exact file and fix.
   - The owner often merges before review, so check `main` too.
