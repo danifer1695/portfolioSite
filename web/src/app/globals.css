@@ -107,7 +107,6 @@
 
 /*Resume: a fixed A4 sheet*/
 .resume-sheet {
-	page: resume;
 	width: 210mm;
 	/*Without the 1px, rounding can add a blank page*/
 	min-height: calc(297mm - 1px);
@@ -142,6 +141,14 @@
 	}
 	body {
 		background: #ffffff;
+	}
+
+	/*On the body, not the sheet: a change of page type forces a page break,
+	  so anything before the sheet would get a blank page of its own*/
+	body:has(.resume-sheet) {
+		page: resume;
+		/*Safari adds a blank page after the sheet when the body is a flex container*/
+		display: block;
 	}
 }
 html {
