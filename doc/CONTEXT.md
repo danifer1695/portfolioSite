@@ -180,7 +180,7 @@ Everything else is a Server Component, rendered to HTML at build time.
   - Each entry draws the rail from its own top to the next entry's top (`RailSegment`): a straight SVG that stretches, and a fixed-height switch at the bottom. No measuring, so no client JS.
   - Space between rows must be **padding, never margin**, or the lines break.
   - The last entry of a section also draws the rail beside the next heading, so `SectionTab` must stay `HEADING_HEIGHT` tall.
-- **Printing:** the resume page uses its own `@page resume { margin: 0 }` for the edge-to-edge banner. It is set on the body, because a page type set on the sheet alone forces a page break before it. Other pages keep the 4mm margin. `[print-color-adjust:exact]` is set once, on the sheet.
+- **Printing:** the resume page uses its own `@page resume { margin: 0 }` for the edge-to-edge banner. `page: resume` is set on the root element, not the sheet, because a change of page type forces a page break. Other pages keep the 4mm margin. `[print-color-adjust:exact]` is set once, on the sheet.
 - Light tokens forced in `@media print`; header/footer hidden with `print:hidden`.
 - Its three fonts are loaded in `resume/page.tsx`, so other pages don't download them.
 - URLs are shown in readable form for paper.

@@ -143,11 +143,14 @@
 		background: #ffffff;
 	}
 
-	/*On the body, not the sheet: a change of page type forces a page break,
-	  so anything before the sheet would get a blank page of its own*/
-	body:has(.resume-sheet) {
+	/*On the root, not the sheet: a change of page type forces a page break, so anything outside
+	  would get a page of its own. Browser extensions add elements beside the body too*/
+	:root:has(.resume-sheet) {
 		page: resume;
-		/*Safari adds a blank page after the sheet when the body is a flex container*/
+	}
+
+	/*[locale]/layout.tsx makes the body a flex column, and Safari then adds a blank page after the sheet*/
+	body:has(.resume-sheet) {
 		display: block;
 	}
 }
