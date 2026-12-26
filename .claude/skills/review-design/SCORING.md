@@ -24,7 +24,7 @@ For a plan or brief, score the design it would produce if built as written.
 | 🟠 Medium | Clearly weakens the experience, though the visitor gets by |
 | 🟡 Low    | A refinement with a clear benefit                          |
 
-- Every finding says **where it was seen** and **suggests an improvement** specific enough to act on. On the site, "where" is the page, language, screen size and element. In a document, it is the section or area.
+- Every finding says **where it was seen** and **suggests an improvement** specific enough to act on. On the site, "where" is the page, language, screen size, color theme and element. In a document, it is the section or area.
 - Report what you saw. One cause is one finding, however many places show it.
 - The decisions in `doc/CONTEXT.md` section 8 are the owner's and are settled. If one costs the design something, say so under Notes.
 
@@ -36,6 +36,7 @@ The Orchestrator has already started it. The browser pane is shared with two oth
 
 1. Open a tab with `tabs_create` and pass its `tabId` on **every** browser call.
 2. Look at each page in all four combinations: `/en/…` and `/fr/…`, each at desktop and mobile width. Scroll to the end, and try what a visitor would click or open. Resize only your tab.
+   The light/dark toggle affects **every** agent's tab: the site saves the choice, and other tabs pick it up on their next page load. If you try it, put it back straight away, and check which theme is showing when you record a finding.
 3. Close only your tab when you are done.
 
 Use the contact form up to the send button: submitting it can send a real email.
@@ -51,13 +52,13 @@ Read text and image files directly. Open an HTML file or a URL in your own tab, 
 ```
 Score: <n>/10 — one sentence on why this row of the scale
 
-Seen: pages, languages and screen sizes, or the document
+Seen: pages, languages, screen sizes and color themes, or the document
 
 Strengths
 - What works and should be kept.
 
 Findings, highest impact first
-- 🔴 /fr/contact, mobile, form — the problem. Improvement: what to do.
+- 🔴 /fr/contact, mobile, light, form — the problem. Improvement: what to do.
 
 Notes (no effect on the score)
 - …

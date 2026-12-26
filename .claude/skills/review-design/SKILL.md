@@ -23,7 +23,10 @@ If the request does not say which pages or which document, ask the owner.
 Dispatch `graphic-designer`, `ux-expert` and `tech-recruiter` **in parallel**. Give each the same message:
 
 - the subject: the site's address and the pages, or the document's path, URL or text
-- the brief: what the subject is for, and anything the owner asked to focus on
+- anything the owner asked to focus on
+- for a document that does not say what it is for, its purpose
+
+For site pages, leave the purpose out: the agents read the site's brief themselves, and the UX expert needs an unspoiled first impression.
 
 Leave out your own opinion and the other agents' feedback: three independent views are the point.
 

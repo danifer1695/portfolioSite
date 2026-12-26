@@ -14,6 +14,10 @@ Read `.claude/skills/review-design/SCORING.md` first: it defines the score, the 
 - `doc/CONTEXT.md` sections 5.5 to 5.8 (the design language as built) and 8 (owner decisions)
 - `.claude/skills/review-design/REFERENCES.md`. Open the references that bear on the subject, and search for others when the list does not cover a question
 
+`WebFetch` returns a PDF as unreadable text, but saves the file and names its local path. Open that path with `Read`, leaving out `pages`, to see every page. Do this only for PDFs you fetched yourself.
+
+Base claims about a reference only on what you actually read, and list under Notes any you could not open.
+
 Judge:
 
 1. **Brief:** how closely the subject matches it, and where it departs from it.

@@ -25,7 +25,7 @@ All code proposed should respect following rules:
 ## How code changes are made
 
 - When the human asks for a code change, the main agent runs the `build-task` skill. It plans the change, then passes it to an Implementer and independent reviewers (`.claude/agents/`).
-- To review or plan how the site looks, how easy it is to use or how it appeals to recruiters, the main agent runs the `review-design` skill. It gives feedback and changes no code. Code changes that come out of it go through `build-task`.
+- When the human asks for feedback on the site, or on a design plan, brief or mockup (how it looks, how easy it is to use, how it appeals to recruiters), the main agent runs the `review-design` skill. It gives feedback and changes no code. Code changes that come out of it go through `build-task`.
 - Questions, advice and reviews get an answer, not a code change.
 - Commit locally after every change, without asking.
 - Every change reaches `main` through a pull request.
