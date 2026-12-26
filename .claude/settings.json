@@ -1,0 +1,27 @@
+{
+	"permissions": {
+		"deny": [
+			"Bash(gh pr merge *)",
+			"Bash(gh pr review *)",
+			"Bash(gh api *merge*)",
+			"Bash(git push * main)",
+			"Bash(git push * main *)",
+			"Bash(git push *:main*)",
+			"Bash(git push *refs/heads/main*)",
+			"Bash(git push *--force*)",
+			"Bash(git push -f*)",
+			"Bash(git push * -f*)",
+			"Bash(git push * +*)",
+			"Bash(git push *--mirror*)",
+			"Bash(git push *--all*)",
+			"Bash(npm run deploy*)",
+			"Bash(npm * run deploy*)",
+			"Bash(wrangler deploy*)",
+			"Bash(npx wrangler deploy*)",
+			"Bash(wrangler rollback*)",
+			"Bash(npx wrangler rollback*)",
+			"Bash(npm exec * wrangler deploy*)",
+			"mcp__ccd_pr__set_auto_merge"
+		]
+	}
+}
