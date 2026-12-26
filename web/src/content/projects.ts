@@ -5,7 +5,7 @@ import { Locale } from '@/i18n/routings';
 export type ProjectSource = {
 	slug: string;
 	title: Text;
-	tagline: Text;
+	tagline: Text; //shown after the title, as 'title - tagline'
 	mapLabel?: Text;
 	summary: TextList;
 	summary_short: Text; //CV and home map card
@@ -14,8 +14,8 @@ export type ProjectSource = {
 	featured: boolean;
 	links?: readonly { label: Text; href: string }[];
 	images?: GalleryImage[];
-	highlights: TextList;
-	featResume: boolean; //the CV page is full, so showing one more entry usually means hiding another
+	highlights: TextList; //pills on the line page
+	featResume: boolean; //true lists the entry on the CV. That page is full, so adding one usually means hiding another
 };
 
 export type Project = Omit<ProjectSource, 'title' | 'tagline' | 'mapLabel' | 'summary' | 'summary_short' | 'links' | 'highlights'> & {
@@ -246,7 +246,7 @@ export function getProjects(locale: Locale): readonly Project[] {
 			mapLabel: tr(e.mapLabel, locale),
 			summary: trList(e.summary, locale),
 			summary_short: tr(e.summary_short, locale),
-			links: e.links.map((link) => ({ ...link, label: tr(link.label, locale) })),
+			links: 'links' in e ? e.links.map((link) => ({ ...link, label: tr(link.label, locale) })) : undefined,
 			highlights: trList(e.highlights, locale),
 		}));
 }

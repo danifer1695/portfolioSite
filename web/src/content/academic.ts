@@ -11,10 +11,10 @@ export type AcademicSource = {
 	start: string;
 	end: string | null; //null means current position
 	summary: TextList;
-	summary_short?: Text; //CV and home map card. Without it, the CV shows the title only and the map falls back to summary[0]
+	summary_short?: Text; //CV and home map card. Without it, the CV shows no description and the map uses summary[0]
 	images?: GalleryImage[];
-	highlights: TextList;
-	featResume: boolean; //the CV page is full, so showing one more entry usually means hiding another
+	highlights: TextList; //pills on the line page
+	featResume: boolean; //true lists the entry on the CV. That page is full, so adding one usually means hiding another
 };
 
 export type Academic = Omit<AcademicSource, 'title' | 'mapLabel' | 'location' | 'summary' | 'summary_short' | 'highlights'> & {
@@ -40,8 +40,8 @@ const academic = [
 		},
 		institution: 'Concordia University',
 		location: {
-			en: 'Montreal, Canada',
-			fr: 'Montréal, Canada',
+			en: 'Montreal',
+			fr: 'Montréal',
 		},
 		start: '2025-09',
 		end: '2026-08',
@@ -107,8 +107,8 @@ const academic = [
 		},
 		institution: 'Syn Studio',
 		location: {
-			en: 'Montreal, Canada',
-			fr: 'Montréal, Canada',
+			en: 'Montreal',
+			fr: 'Montréal',
 		},
 		start: '2018-09',
 		end: '2020-04',

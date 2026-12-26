@@ -13,12 +13,12 @@ export type ProfessionalSource = {
 	location: Text;
 	start: string;
 	end: string | null; //null means current position
-	summary: TextList; //without summary_short, the first paragraph is also the CV and home map card text
-	summary_short?: Text; //CV and home map card. Without it, both fall back to summary[0]
-	tech?: readonly string[];
+	summary: TextList; //the first paragraph is also the CV and home map card text when there is no summary_short
+	summary_short?: Text; //CV and home map card
+	tech?: readonly string[]; //pills on the line page, before highlights
 	images?: GalleryImage[];
-	highlights: TextList;
-	featResume: boolean; //the CV page is full, so showing one more entry usually means hiding another
+	highlights: TextList; //pills on the line page
+	featResume: boolean; //true lists the entry on the CV. That page is full, so adding one usually means hiding another
 };
 
 //Page receives: version of ProfessionalSource with no Text or TextList types

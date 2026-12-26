@@ -6,10 +6,10 @@ export type ProfileSource = {
 	name: string;
 	photo: Omit<GalleryImage, 'alt'>;
 	location: Text;
-	citizenship: Text;
+	citizenship: Text; //not displayed yet, for the resume redesign
 	initials: string;
 	headline: Text;
-	intro: Text; //CV and home page
+	intro: Text; //home page, and the resume once redesigned
 	about: TextList;
 	skills: readonly string[];
 	languages: TextList;
