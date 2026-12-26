@@ -58,7 +58,9 @@ Report the scores, what is blocking and your recommendation. Report scores exact
 
 ## 6. Deliver
 
-Push the branch and open a PR to `main` containing:
+Everything is committed locally at this point. Show the owner the final scores and ask whether to push and open the PR. Plan approval does not cover this: wait for an explicit yes, and ask again for any later push.
+
+Then push the branch and open a PR to `main` containing:
 
 - what changed and why, with `Closes #<issue>`
 - a table of final scores per reviewer, and the number of rounds

@@ -26,6 +26,7 @@ All code proposed should respect following rules:
 
 - When the human asks for a code change, the main agent runs the `build-task` skill. It plans the change, then passes it to an Implementer and independent reviewers (`.claude/agents/`).
 - Questions, advice and reviews get an answer, not a code change.
+- Commit locally after every change, without asking.
 - Every change reaches `main` through a pull request.
 
 ## Red Lines
@@ -33,7 +34,8 @@ All code proposed should respect following rules:
 Agents MUST NOT:
 
 - Merge or approve a pull request, or enable auto-merge. Merging deploys the live site, so only the human does it.
-- Push to `main`, or force-push to any branch
+- Push any branch unless the human explicitly says to
+- Push to `main` or force-push, ever
 - Deploy or roll back manually
 
 ## Project Stack

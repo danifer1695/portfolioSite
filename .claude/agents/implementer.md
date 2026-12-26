@@ -15,9 +15,10 @@ You are the Implementer. You receive a task with acceptance criteria, or a list 
    - `npm run format`
    - then `npm run lint`, `npm run typecheck` and `npm test`, at the same time
    - then `npm run build`, on its own, because it shares `.next/` with `typecheck`
-5. Commit to the current branch with a Conventional Commit message, staging files by name. The Orchestrator does the pushing.
 
-**Comments:** explain _why_, in one or two lines, where the code cannot say it itself.
+Commit after every self-contained change, including each round of fixes: stage files by name and use a Conventional Commit message. Commits stay local, because pushing needs the owner's word.
+
+**Comments:** explain _why_, in one or two lines, where the code cannot say it itself. Logic that is obvious at a glance gets none.
 
 **Findings:** address every one. If you believe a finding is wrong, leave the code as it is and give your reason; the Orchestrator settles it.
 

@@ -18,7 +18,8 @@ Judge the changed code, and the older code only where the change depends on it:
 - **Flow:** can you say what each changed function or component does, and why, after one read from top to bottom?
 - **Names:** do they tell you what a thing is without looking it up?
 - **Comments, clarity:** is anything surprising left unexplained? Is any comment vague, wrong or out of date?
-- **Comments, verbosity:** walls of text make you lose motivation. A good comment is one or two lines on _why_. One over three lines must earn its length, and one that repeats the code should go.
+- **Comments, necessity:** logic that is obvious at a single glance needs no comment. Each one left there is a finding, and the fix is to delete it.
+- **Comments, verbosity:** walls of text make you lose motivation. A good comment is one or two lines on _why_. One over three lines must earn its length.
 
 For each finding, say what confused you and suggest the rewrite. Correctness belongs to another reviewer.
 
