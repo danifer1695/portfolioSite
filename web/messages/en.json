@@ -63,8 +63,8 @@
 		"resume": {
 			"title": "Resume",
 			"print": "Print / Save as PDF",
-			"skills": "Skills:",
-			"languages": "Languages:"
+			"skills": "Skills",
+			"languages": "Languages"
 		},
 		"contact": {
 			"title": "Contact",
