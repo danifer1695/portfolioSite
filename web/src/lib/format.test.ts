@@ -26,4 +26,10 @@ describe('formatDay', () => {
 		expect(formatDay('2027-01-10', 'en')).toBe('January 10, 2027');
 		expect(formatDay('2027-01-10', 'fr')).toBe('10 janvier 2027');
 	});
+
+	it('uses the French ordinal for the first of a month only', () => {
+		expect(formatDay('2027-03-01', 'fr')).toBe('1er mars 2027');
+		expect(formatDay('2027-03-11', 'fr')).toBe('11 mars 2027');
+		expect(formatDay('2027-03-01', 'en')).toBe('March 1, 2027');
+	});
 });
