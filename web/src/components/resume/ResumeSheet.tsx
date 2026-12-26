@@ -16,15 +16,15 @@ export function ResumeSheet({ view }: { view: ResumeView }) {
 				flex
 				flex-col
 				border-b-6
-				border-resume-blue
+				border-metroBlue
 				bg-[#eceef2]
 				font-resume-text
 				text-[12.5px]
 				leading-[17px]
-				text-[#1b2140]
+				text-ink
 				shadow-lg
 				[print-color-adjust:exact]
-				print:shadow-[0_1px_var(--resume-blue)]
+				print:shadow-[0_1px_var(--metroBlue)]
 			"
 		>
 			<ResumeHeader view={view} />

@@ -96,7 +96,7 @@ export function ContactForm({ skills }: { skills: readonly string[] }) {
 			</Button>
 
 			{/*Status message*/}
-			<p aria-live="polite" className={cn('text-sm', status === 'error' && 'text-red-600')}>
+			<p aria-live="polite" className={cn('text-sm', status === 'error' && 'text-error-fg')}>
 				{status === 'sent' && t('success')}
 				{status === 'error' && errorMessage}
 			</p>

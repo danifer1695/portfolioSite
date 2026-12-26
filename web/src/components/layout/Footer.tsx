@@ -13,7 +13,7 @@ export function Footer() {
 
 	/*print-hidden: hide this element for printing*/
 	return (
-		<footer className="text-white bg-metroBlue print:hidden">
+		<footer className="text-white bg-metroBlue [--focus-ring:var(--accent)] print:hidden">
 			<Container
 				className="
 				flex

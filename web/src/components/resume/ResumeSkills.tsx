@@ -56,7 +56,7 @@ export function ResumeSkills({ skillHeading, skillLines, departure }: ResumeSkil
 					))}
 			</svg>
 
-			<h2 className="absolute top-[61px] left-38 flex h-[21px] items-center bg-resume-blue pr-[11px] pl-[9px] font-resume-sign text-[13.5px] font-bold text-white">
+			<h2 className="absolute top-[61px] left-38 flex h-[21px] items-center bg-metroBlue pr-[11px] pl-[9px] font-resume-sign text-[13.5px] font-bold text-white">
 				{skillHeading}
 			</h2>
 			{skillLines.map((line) => {
@@ -65,7 +65,7 @@ export function ResumeSkills({ skillHeading, skillLines, departure }: ResumeSkil
 					<div key={line.id} className="absolute" style={{ left: badgeX, top: BADGE_Y }}>
 						<LetterBadge line={line} className="absolute size-[22px] -translate-1/2 rounded-sm text-base/none ring-[2.5px]" />
 						<div className="absolute -top-[9px] left-[17px] text-xs leading-4" style={{ width: textWidth }}>
-							<h3 className="text-[13.5px] leading-[17px] font-bold whitespace-nowrap text-resume-blue">{line.name}</h3>
+							<h3 className="text-[13.5px] leading-[17px] font-bold whitespace-nowrap text-metroBlue">{line.name}</h3>
 							{/*No-break spaces keep every skill on one line*/}
 							<p>{line.skills.map((skill) => skill.replaceAll(' ', '\u00a0')).join(', ')}</p>
 						</div>

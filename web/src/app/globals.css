@@ -5,30 +5,36 @@
 :root {
 	color-scheme: light dark;
 
-	--metroBlue: #007ec5;
-	--accent: #81c340;
-	--background: light-dark(oklch(99% 0 0), #010101);
-	--foreground: light-dark(oklch(21% 0.01 260), oklch(99% 0 0));
-	--muted: light-dark(oklch(66% 0.01 260), oklch(76% 0.01 260));
-	--muted-md: light-dark(oklch(76% 0.01 260), oklch(46% 0.01 260));
-	--border: light-dark(oklch(85% 0.005 260), oklch(76% 0.01 260));
-
-	--line-p: #f5821f;
-	--line-a: #00a651;
-	--line-t: #ffde00;
-
+	/*Palette, shared with the resume. Every other color token refers to these*/
+	--metroBlue: #123a8c;
 	--skill-web: #0a6fc2;
 	--skill-games: #d9272e;
 	--skill-cs: #007a45;
 	--skill-art: #ffc800;
-	--resume-blue: #123a8c;
+	/*Text on light surfaces. The resume sheet uses them directly, because it stays light in dark mode*/
+	--ink: #1b2140;
+	--ink-muted: #4a5278;
+
+	--accent: var(--skill-art);
+	--background: light-dark(oklch(99% 0 0), #010101);
+	--foreground: light-dark(var(--ink), oklch(99% 0 0));
+	--muted: light-dark(var(--ink-muted), oklch(76% 0.01 260));
+	--muted-md: light-dark(oklch(76% 0.01 260), oklch(46% 0.01 260));
+	--border: light-dark(oklch(85% 0.005 260), oklch(76% 0.01 260));
+	/*Navy is too dark on a dark page. Navy surfaces (header, footer) override this with the accent*/
+	--focus-ring: light-dark(var(--metroBlue), var(--accent));
+
+	--line-p: var(--skill-games);
+	--line-a: var(--skill-cs);
+	--line-t: var(--skill-art);
 
 	--info-fg: white;
 	--info-bg: #ffffff50;
-	--warning-fg: light-dark(#ddbc00, #ffde00);
-	--warning-bg: light-dark(#ffde0020, #ffde0050);
-	--error-fg: #ee3f2f;
-	--error-bg: #ee3f2f50;
+	/*Darkened on light pages and lightened on dark ones, so the text stays readable*/
+	--warning-fg: light-dark(color-mix(in srgb, var(--skill-art), black 50%), var(--skill-art));
+	--warning-bg: light-dark(color-mix(in srgb, var(--skill-art) 12.5%, transparent), color-mix(in srgb, var(--skill-art) 30%, transparent));
+	--error-fg: light-dark(color-mix(in srgb, var(--skill-games), black 15%), color-mix(in srgb, var(--skill-games), white 30%));
+	--error-bg: color-mix(in srgb, var(--skill-games) 12.5%, transparent);
 }
 
 [data-theme='light'] {
@@ -55,7 +61,10 @@
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-metroBlue: var(--metroBlue);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
 	--color-accent: var(--accent);
+	--color-focus-ring: var(--focus-ring);
 	--color-muted: var(--muted);
 	--color-muted-md: var(--muted-md);
 	--color-border: var(--border);
@@ -68,7 +77,6 @@
 	--color-skill-games: var(--skill-games);
 	--color-skill-cs: var(--skill-cs);
 	--color-skill-art: var(--skill-art);
-	--color-resume-blue: var(--resume-blue);
 
 	--color-info-fg: var(--info-fg);
 	--color-info-bg: var(--info-bg);

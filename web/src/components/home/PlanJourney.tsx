@@ -154,7 +154,7 @@ export function PlanJourney({ profile, onFlip }: { profile: Profile; onFlip: () 
 						to,
 					}),
 				}}
-				textClass="font-bold text-white text-xl"
+				textClass="font-bold text-xl"
 				className="w-full mt-4"
 			>
 				{t('letsGo')}

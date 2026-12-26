@@ -1,13 +1,13 @@
 import { Link } from '@/i18n/navigation';
-import { LineId, lineIds, lines } from '@/content/lines';
+import { type LineId, lineIds, lines } from '@/content/lines';
 import { cn } from '@/lib/cn';
 import { focusRing } from '@/lib/styles';
 import { useTranslations } from 'next-intl';
 
-const hoverLineColors = {
-	professional: `hover:bg-line-p/50 hover:${lines['professional'].textClass}`,
-	academics: `hover:bg-line-a/50 hover:${lines['academics'].textClass}`,
-	technical: `hover:bg-line-t/50 hover:${lines['technical'].textClass}`,
+const hoverLineColors: Record<LineId, string> = {
+	professional: 'hover:bg-line-p hover:text-white',
+	academics: 'hover:bg-line-a hover:text-white',
+	technical: 'hover:bg-line-t hover:text-black',
 };
 
 export function MapLegend({
@@ -47,11 +47,17 @@ export function MapLegend({
 								isMuted(id) && 'opacity-25',
 								focusRing,
 								'focus-visible:-outline-offset-4', //inside the link, so overflow does not hide it
+								'hover:[--focus-ring:currentColor]', //the usual ring color could vanish into the line color
 							)}
 						>
 							{/*Line Badge*/}
 							<span
-								className={cn('flex size-10 items-center justify-center rounded-full font-bold', lines[id].bgClass, lines[id].textClass)}
+								className={cn(
+									'flex size-10 items-center justify-center rounded-full font-bold',
+									'group-hover:ring-2', //the link takes the badge's color on hover
+									lines[id].bgClass,
+									lines[id].textClass,
+								)}
 							>
 								{lines[id].code}
 							</span>
