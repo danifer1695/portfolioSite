@@ -5,7 +5,8 @@ dist/
 .wrangler/
 api/worker-configuration.d.ts
 
-# Third-party skills: keep them as installed. build-task is ours.
+# Third-party skills: keep them as installed. build-task and review-design are ours.
 .claude/skills/*
 !.claude/skills/build-task/
+!.claude/skills/review-design/
 skills-lock.json
