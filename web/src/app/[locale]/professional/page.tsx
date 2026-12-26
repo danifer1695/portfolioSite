@@ -26,7 +26,7 @@ export default async function ProfessionalPage({ params }: PageProps<'/[locale]/
 		subtitle: job.company,
 		period: formatPeriod(job.start, job.end, locale, t('common.present')),
 		summary: job.summary,
-		highlights: job.highlights,
+		highlights: [...(job.tech ?? []), ...job.highlights],
 		images: job.images ?? [],
 	}));
 

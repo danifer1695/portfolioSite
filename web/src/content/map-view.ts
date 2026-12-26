@@ -86,7 +86,7 @@ function buildStopInfo(locale: Locale, present: string): Record<string, MapStopI
 				({
 					slug: e.slug,
 					line: 'technical',
-					title: e.title,
+					title: `${e.title} - ${e.tagline}`,
 					subtitle: e.tech.join(', '),
 					period: e.year,
 					summary: e.summary_short,

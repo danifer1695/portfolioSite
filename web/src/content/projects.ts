@@ -5,23 +5,26 @@ import { Locale } from '@/i18n/routings';
 export type ProjectSource = {
 	slug: string;
 	title: Text;
+	tagline: Text;
 	mapLabel?: Text;
 	summary: TextList;
-	summary_short: Text; //short form for the CV
+	summary_short: Text; //CV and home map card
 	tech: readonly string[];
 	year: string;
 	featured: boolean;
-	links?: { github?: string; live?: string };
+	links?: readonly { label: Text; href: string }[];
 	images?: GalleryImage[];
 	highlights: TextList;
-	featResume: boolean;
+	featResume: boolean; //the CV page is full, so showing one more entry usually means hiding another
 };
 
-export type Project = Omit<ProjectSource, 'title' | 'mapLabel' | 'summary' | 'summary_short' | 'highlights'> & {
+export type Project = Omit<ProjectSource, 'title' | 'tagline' | 'mapLabel' | 'summary' | 'summary_short' | 'links' | 'highlights'> & {
 	title: string;
+	tagline: string;
 	mapLabel: string;
 	summary: readonly string[];
-	summary_short: string; //short form for the CV
+	summary_short: string;
+	links?: readonly { label: string; href: string }[];
 	highlights: readonly string[];
 };
 
@@ -29,8 +32,12 @@ const projects = [
 	{
 		slug: 'portfolio-site',
 		title: {
-			en: 'Portfolio Site (You are here)',
-			fr: 'Site portfolio (Vous êtes ici)',
+			en: 'Portfolio Site',
+			fr: 'Site portfolio',
+		},
+		tagline: {
+			en: 'You are here',
+			fr: 'Vous êtes ici',
 		},
 		mapLabel: {
 			en: 'Portfolio Site',
@@ -51,7 +58,7 @@ const projects = [
 		tech: ['Next.js', 'TypeScript', 'Tailwind', 'Hono', 'Cloudflare'],
 		year: '2026',
 		featured: true,
-		links: { github: 'https://github.com/danifer1695/portfolioSite' },
+		links: [{ label: 'GitHub', href: 'https://github.com/danifer1695/portfolioSite' }],
 		highlights: {
 			en: ['Full-Stack development', 'Solo-Developed', 'AI-enhanced workflow'],
 			fr: ['Développement Full-Stack', 'Développé en solo', 'Workflow assisté par IA'],
@@ -61,8 +68,12 @@ const projects = [
 	{
 		slug: 'shirabeyou',
 		title: {
-			en: 'Shirabeyou - A kanji-learning Chrome extension',
-			fr: 'Shirabeyou - Une extension Chrome pour apprendre les kanji',
+			en: 'Shirabeyou',
+			fr: 'Shirabeyou',
+		},
+		tagline: {
+			en: 'Manifest V3 Chrome extension for learning kanji',
+			fr: 'Extension Chrome Manifest V3 pour apprendre les kanji',
 		},
 		mapLabel: {
 			en: 'Shirabeyou',
@@ -79,8 +90,8 @@ const projects = [
 			],
 		},
 		summary_short: {
-			en: 'Manifest V3 Chromium application for Japanese language learning. Developed solo end-to-end with self-managed deadlines, and now live on the Chrome Web Store. Web client developed using vanilla JavaScript plus HTML/CSS, mobile client with TypeScript + React Native, back end with JavaScript + Node.js + Express, hosted on Railway.',
-			fr: "Application Chromium Manifest V3 dédiée à l'apprentissage du japonais. Développée en solo de bout en bout, avec des échéances autogérées, et désormais disponible sur le Chrome Web Store. Client web développé en JavaScript vanilla avec HTML/CSS, client mobile en TypeScript + React Native, back-end en JavaScript + Node.js + Express, hébergé sur Railway.",
+			en: 'Live on the Chrome Web Store, built solo. Highlight Japanese text on any page to look up and save kanji, then review them with spaced-repetition quizzes. Back end on Railway; React Native companion app (TypeScript) in progress.',
+			fr: 'Disponible sur le Chrome Web Store, développée en solo. Surlignez du japonais pour consulter et enregistrer des kanji, puis révisez par répétition espacée. Back-end sur Railway ; application React Native (TypeScript) en cours.',
 		},
 		images: [
 			{
@@ -108,13 +119,13 @@ const projects = [
 				height: 80,
 			},
 		],
-		tech: ['JavaScript', 'HTML', 'React Native', 'TypeScript', 'PostgreSQL', 'Node.js', 'Express', 'Zod', 'Bcrypt', 'Github'],
+		tech: ['JavaScript', 'HTML/CSS', 'Node.js', 'Express', 'PostgreSQL', 'Zod', 'Bcrypt', 'React Native', 'TypeScript'],
 		year: '2026',
 		featured: true,
-		links: {
-			github: 'https://github.com/danifer1695/kanji_extension',
-			live: 'https://chromewebstore.google.com/detail/shirabeyou/nppdilhajmbaihgiannigcejnfegjnfn',
-		},
+		links: [
+			{ label: 'Chrome Web Store', href: 'https://chromewebstore.google.com/detail/shirabeyou/nppdilhajmbaihgiannigcejnfegjnfn' },
+			{ label: 'GitHub', href: 'https://github.com/danifer1695/kanji_extension' },
+		],
 		highlights: {
 			en: ['Solo-Developed', 'Full-Stack development', 'Published on the Chrome Web Store'],
 			fr: ['Développé en solo', 'Développement Full-Stack', 'Publié sur le Chrome Web Store'],
@@ -126,6 +137,10 @@ const projects = [
 		title: {
 			en: 'Snake Arcade',
 			fr: 'Snake Arcade',
+		},
+		tagline: {
+			en: 'Team project, Concordia University',
+			fr: 'Projet d’équipe, Concordia University',
 		},
 		mapLabel: {
 			en: 'Snake Arcade',
@@ -140,8 +155,8 @@ const projects = [
 			],
 		},
 		summary_short: {
-			en: 'Group project at Concordia University. Developed an arcade version of Snake allowing multiple players to compete for a high score through local servers. Given my previous experience in game development, I was put in charge of the graphics and gameplay code overhaul.',
-			fr: "Projet de groupe à l'Université Concordia. Développement d'une version arcade de Snake permettant à plusieurs joueurs de s'affronter pour le meilleur score via des serveurs locaux. Compte tenu de mon expérience en développement de jeux vidéo, la refonte du code graphique et du gameplay m'a été confiée.",
+			en: 'Reworked an outdated Java codebase into a modern arcade game with local leaderboards. Led game logic and graphics.',
+			fr: 'Refonte d’une base de code Java obsolète en jeu d’arcade avec classements locaux. Responsable du gameplay et du rendu.',
 		},
 		images: [
 			{
@@ -151,10 +166,12 @@ const projects = [
 				height: 45,
 			},
 		],
-		tech: ['Java', 'Git', 'Maven', 'SQLite', 'Swing'],
+		tech: ['Java', 'Swing', 'SQLite', 'Maven', 'Git'],
 		year: '2026',
 		featured: true,
-		links: { github: 'https://github.com/lucienfradet/Snake_COMP_5541' },
+		links: [
+			{ label: { en: 'GitHub (team repo)', fr: 'GitHub (dépôt d’équipe)' }, href: 'https://github.com/lucienfradet/Snake_COMP_5541' },
+		],
 		highlights: {
 			en: ['2D Graphics development', 'Game Design', 'Work with existing codebase', 'Team project'],
 			fr: ['Développement graphique 2D', 'Game design', 'Travail sur une base de code existante', "Projet d'équipe"],
@@ -164,8 +181,12 @@ const projects = [
 	{
 		slug: 'graphics',
 		title: {
-			en: 'C++ / OpenGL Custom Graphics Engine',
-			fr: 'Moteur graphique C++ / OpenGL sur mesure',
+			en: 'Custom Graphics Engine',
+			fr: 'Moteur graphique sur mesure',
+		},
+		tagline: {
+			en: 'Real-time 3D renderer',
+			fr: 'Rendu 3D temps réel',
 		},
 		mapLabel: {
 			en: 'Graphics Engine',
@@ -180,8 +201,8 @@ const projects = [
 			],
 		},
 		summary_short: {
-			en: 'Real-time 3D rendering engine built from the ground up in C++ and OpenGL. Used my extensive past experience as a user of 3D rendering tools to create an application that remains simple and intuitive to use.',
-			fr: "Moteur de rendu 3D temps réel conçu de A à Z en C++ et OpenGL. Ma longue expérience d'utilisation d'outils de rendu 3D m'a permis de créer une application qui reste simple et intuitive.",
+			en: 'Self-taught, built from scratch: stencil-buffer outlining, directional, point and spot lights, and a custom shader class.',
+			fr: 'Développé de zéro en autodidacte : contours par stencil buffer, trois types de lumières et classe de shaders.',
 		},
 		images: [
 			{
@@ -203,10 +224,10 @@ const projects = [
 				height: 80,
 			},
 		],
-		tech: ['C++', 'OpenGL', 'GLSL', 'Git', 'ImGui', 'RenderDoc'],
+		tech: ['C++', 'OpenGL', 'GLSL', 'ImGui', 'RenderDoc', 'Git'],
 		year: '2025',
 		featured: true,
-		links: { github: 'https://github.com/danifer1695/3DEngine' },
+		links: [{ label: 'GitHub', href: 'https://github.com/danifer1695/3DEngine' }],
 		highlights: {
 			en: ['Graphics Programming', 'Shader Programming', 'Solo-Developed', 'Self-Taught'],
 			fr: ['Programmation graphique', 'Programmation de shaders', 'Développé en solo', 'Autodidacte'],
@@ -221,9 +242,11 @@ export function getProjects(locale: Locale): readonly Project[] {
 		.map((e) => ({
 			...e,
 			title: tr(e.title, locale),
+			tagline: tr(e.tagline, locale),
 			mapLabel: tr(e.mapLabel, locale),
 			summary: trList(e.summary, locale),
 			summary_short: tr(e.summary_short, locale),
+			links: e.links.map((link) => ({ ...link, label: tr(link.label, locale) })),
 			highlights: trList(e.highlights, locale),
 		}));
 }

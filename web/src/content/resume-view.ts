@@ -77,7 +77,7 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 		technical: () =>
 			getProjects(locale).map((proj) => ({
 				id: proj.slug,
-				title: proj.title,
+				title: `${proj.title} - ${proj.tagline}`,
 				subtitle: proj.tech.join(' - '),
 				period: proj.year,
 				description: proj.summary_short,

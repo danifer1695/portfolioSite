@@ -6,7 +6,7 @@ export type Stop = {
 	subtitle: string;
 	period: string; //formatted with lib/format's formatPeriod
 	summary: readonly string[];
-	links?: { github?: string; live?: string };
+	links?: readonly { label: string; href: string }[];
 	highlights: readonly string[];
 	images: readonly GalleryImage[];
 };

@@ -47,19 +47,11 @@ export function StopCard({ stop, line }: { stop: Stop; line: Line }) {
 				{/*Links*/}
 				{stop.links && (
 					<ul className="flex flex-wrap gap-4">
-						{/*GitHub*/}
-						{stop.links.github && (
-							<LinkButton href={stop.links.github} target="_blank" bgClass={line.bgClass} textClass={line.textClass}>
-								GitHub
+						{stop.links.map((link) => (
+							<LinkButton key={link.href} href={link.href} target="_blank" bgClass={line.bgClass} textClass={line.textClass}>
+								{link.label}
 							</LinkButton>
-						)}
-
-						{/*Website / Store*/}
-						{stop.links.live && (
-							<LinkButton href={stop.links.live} target="_blank" bgClass={line.bgClass} textClass={line.textClass}>
-								Website
-							</LinkButton>
-						)}
+						))}
 					</ul>
 				)}
 

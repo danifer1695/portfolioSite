@@ -11,10 +11,10 @@ export type AcademicSource = {
 	start: string;
 	end: string | null; //null means current position
 	summary: TextList;
-	summary_short?: Text; //short format description better suited for the resume
+	summary_short?: Text; //CV and home map card. Without it, the CV shows the title only and the map falls back to summary[0]
 	images?: GalleryImage[];
 	highlights: TextList;
-	featResume: boolean; //use this field to filter entries out from the resume section
+	featResume: boolean; //the CV page is full, so showing one more entry usually means hiding another
 };
 
 export type Academic = Omit<AcademicSource, 'title' | 'mapLabel' | 'location' | 'summary' | 'summary_short' | 'highlights'> & {
@@ -31,8 +31,8 @@ const academic = [
 	{
 		slug: 'concordia-2025', //becomes '/academic#concordia-2025'
 		title: {
-			en: 'Graduate Degree in Computer Science',
-			fr: 'Diplôme d’études supérieures en Informatique',
+			en: 'Graduate Diploma in Computer Science',
+			fr: 'Diplôme d’études supérieures en informatique',
 		},
 		mapLabel: {
 			en: 'Concordia',
@@ -56,8 +56,8 @@ const academic = [
 			],
 		},
 		summary_short: {
-			en: "Accelerated one-year program condensing a full Computer Science bachelor's curriculum, designed for degree holders from other fields. Completed individual and team projects in Java, C++, Python, SQL and Assembly, covering software engineering, data structures, databases and operating systems.",
-			fr: 'Programme accéléré d’un an condensant le cursus complet d’un baccalauréat en informatique, destiné aux titulaires d’un diplôme dans un autre domaine. Réalisation de projets individuels et en équipe en Java, C++, Python, SQL et Assembly, couvrant le génie logiciel, les structures de données, les bases de données et les systèmes d’exploitation.',
+			en: 'Accelerated one-year program for degree holders from other fields. Projects in Java, C++, Python, SQL and Assembly, covering software engineering, data structures, databases and operating systems.',
+			fr: 'Programme accéléré d’un an pour diplômés d’autres domaines. Projets en Java, C++, Python, SQL et Assembly : génie logiciel, structures de données, bases de données et systèmes d’exploitation.',
 		},
 		highlights: {
 			en: [
@@ -98,8 +98,8 @@ const academic = [
 	{
 		slug: 'syn-2018',
 		title: {
-			en: 'Diploma in Concept art (Attestation of College Studies)',
-			fr: 'Diplôme en concept art (attestation d’études collégiales)',
+			en: 'Diploma in Concept Art (AEC)',
+			fr: 'Diplôme en concept art (AEC)',
 		},
 		mapLabel: {
 			en: 'Syn Studio',
@@ -119,10 +119,6 @@ const academic = [
 			fr: [
 				'Programme intensif destiné aux personnes souhaitant intégrer l’industrie du jeu vidéo en tant que concept artists. Pendant 18 mois, les étudiants consacraient chaque instant à perfectionner leur technique, à apprendre de nouveaux flux de travail et à constituer un portfolio de concept art de niveau professionnel à présenter aux nombreux studios montréalais. L’une des grandes forces du programme était son équipe d’enseignants issus de l’industrie, grâce auxquels les étudiants savaient de première main ce que l’on attendrait d’eux une fois entrés à leur tour dans le milieu.',
 			],
-		},
-		summary_short: {
-			en: '18-month intensive program preparing students to join the video game industry as concept artists. Taught by working industry professionals, with a focus on production workflows and building a professional-grade portfolio.',
-			fr: 'Programme intensif de 18 mois préparant à l’industrie du jeu vidéo en tant que concept artist. Enseignement assuré par des professionnels en activité, axé sur les méthodes de production et la constitution d’un portfolio de niveau professionnel.',
 		},
 		highlights: {
 			en: ['Concept Art', 'Illustration', 'Game Development', 'Visual Development', '3D Art', 'Blender'],
@@ -168,8 +164,8 @@ const academic = [
 	{
 		slug: 'digipen-2013',
 		title: {
-			en: 'Bachelor of Fine Arts in Digital Arts and Animation',
-			fr: 'Baccalauréat en beaux-arts, arts numériques et animation',
+			en: 'BFA in Digital Arts and Animation',
+			fr: 'BFA en arts numériques et animation',
 		},
 		mapLabel: {
 			en: 'DigiPen',
@@ -178,7 +174,7 @@ const academic = [
 		institution: 'DigiPen Institute of Technology',
 		location: {
 			en: 'Redmond, WA',
-			fr: 'Redmond, Washington, États-Unis',
+			fr: 'Redmond, WA',
 		},
 		start: '2013-09',
 		end: '2017-05',
@@ -191,10 +187,6 @@ const academic = [
 				'Programme professionnalisant de quatre ans au cours duquel nous apprenions les flux de travail et les techniques que l’on attendrait de nous en entrant dans l’industrie de l’animation ou du jeu vidéo. Les cours couvraient des sujets tels que l’animation 2D, l’animation 3D, la modélisation 3D, l’anatomie, le dessin, la peinture, le concept art et la gestion de projet.',
 				' Chaque année, les étudiants devaient se regrouper avec d’autres artistes et des étudiants d’autres programmes pour produire un jeu ou un projet d’animation, sur lequel ils travaillaient du semestre d’automne au semestre d’été.',
 			],
-		},
-		summary_short: {
-			en: 'Four-year degree covering the techniques and production workflows of the animation and video game industries, from 2D/3D animation and 3D modeling to concept art. Each year culminated in a team-based game or animation project developed alongside students from other programs.',
-			fr: 'Cursus de quatre ans couvrant les techniques et les méthodes de production des industries de l’animation et du jeu vidéo, de l’animation 2D/3D et la modélisation 3D au concept art. Chaque année se concluait par un projet de jeu ou d’animation réalisé en équipe avec des étudiants d’autres programmes.',
 		},
 		highlights: {
 			en: ['2D Animation', '3D Animation', 'Concept Art', '3D Art', 'Game Development'],
@@ -249,7 +241,7 @@ export function getAcademic(locale: Locale): readonly Academic[] {
 			mapLabel: tr(e.mapLabel, locale),
 			location: tr(e.location, locale),
 			summary: trList(e.summary, locale),
-			summary_short: e.summary_short && tr(e.summary_short, locale),
+			summary_short: 'summary_short' in e ? tr(e.summary_short, locale) : undefined,
 			highlights: trList(e.highlights, locale),
 		}));
 }
