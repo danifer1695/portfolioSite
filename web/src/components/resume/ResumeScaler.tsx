@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
-//Shrinks the A4 sheet to the space available. The rules that use these values are in globals.css
+//Shrinks the A4 sheet to the space available. Expects the .resume-sheet element as its first child,
+//and sets --resume-scale and --resume-height for the .resume-sheet rules in globals.css
 export function ResumeScaler({ children }: { children: React.ReactNode }) {
 	const frameRef = useRef<HTMLDivElement>(null);
 

@@ -1,4 +1,4 @@
-import { ResumeSectionView } from '@/content/resume-view';
+import type { ResumeSectionView } from '@/content/resume-view';
 import { cn } from '@/lib/cn';
 
 export function ResumeSection({ section, className }: { section: ResumeSectionView; className?: string }) {

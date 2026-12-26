@@ -93,13 +93,15 @@
 		width: 210mm;
 		margin-inline: auto;
 		transform-origin: top left;
-		/*ResumeScaler sets the variables. Until it runs, CSS works out the scale so the first paint already fits*/
+		/*The fallback only fits the first paint, and only where CSS can divide two lengths.
+		  ResumeScaler is still needed: it sets both variables, and CSS cannot read the height*/
 		transform: scale(var(--resume-scale, min(1, calc(100cqw / 210mm))));
 		/*A transform keeps the original layout height: pull up what follows to close the gap*/
 		margin-bottom: calc((var(--resume-scale, 1) - 1) * var(--resume-height, 0px));
 	}
 
-	/*Show the @page margin, so lines break where they do on paper.
+	/*Narrow screens only, because the desktop layout is deliberately kept as it was.
+	  The padding stands in for the @page margin, so lines break where they do on paper.
 	  764px: Chrome rounds up the printable 202mm, and some lines only fit thanks to that*/
 	@container (width < 210mm) {
 		.resume-sheet {
