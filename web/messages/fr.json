@@ -63,8 +63,8 @@
 		"resume": {
 			"title": "CV",
 			"print": "Imprimer / Enregistrer en PDF",
-			"skills": "Compétences:",
-			"languages": "Langues:"
+			"skills": "Compétences",
+			"languages": "Langues"
 		},
 		"contact": {
 			"title": "Contact",

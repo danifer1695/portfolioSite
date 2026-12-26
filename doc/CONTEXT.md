@@ -44,16 +44,17 @@ web/
     app/              layout.tsx (pass-through), page.tsx (language-choice fallback), not-found.tsx (bilingual, own <html>),
                       globals.css, [locale]/{layout,page}.tsx, [locale]/{professional,academics,technical,resume,contact}/page.tsx
     i18n/             routings.ts, request.ts, navigation.ts, locale.ts (initLocale), i18n.ts (Text/tr), metadata.ts (alternatesFor)
-    content/          lines.ts, map.ts, map-view.ts, resume-view.ts, professional.ts, academic.ts, projects.ts,
+    content/          lines.ts, skill-lines.ts, map.ts, map-view.ts, resume-view.ts, professional.ts, academic.ts, projects.ts,
                       profile.ts, navigation.ts, media.ts, (*.test.ts contract tests), ui.ts (legacy: delete when unused)
     components/
       layout/         Header, Footer, SkipLink, NavLink (client), LocaleSwitcher (client)
       map/            SubwayMap (client island), MapLegend, MapLine, MapStation, MapInterchange
       line/           LinePage, LineTrack, StopCard, Gallery, OpenStopFromId (client), types.ts
-      resume/         ResumeSheet, ResumeSection, ResumeScaler (client), PrintButton (client)
+      resume/         ResumeSheet, ResumeHeader, ResumeSkills, SectionTab, ResumeSection, ResumeEntry,
+                      RailSegment, Station, ResumeScaler (client), PrintButton (client)
       contact/        ContactForm (client)
       ui/             button, container, externalLink
-    lib/              cn.ts, styles.ts (focusRing), format.ts (formatMonth/formatPeriod), map-geometry.ts (+ tests)
+    lib/              cn.ts, styles.ts (focusRing), format.ts (formatMonth/formatPeriod), map-geometry.ts, resume-rail.ts (+ tests)
     global.d.ts       next-intl AppConfig augmentation (type-safe message keys, en.json is the reference)
 api/
   wrangler.jsonc      Worker "portfolio-api": route danifer.dev/api/*, workers_dev false, vars.CONTACT_TO,
@@ -110,7 +111,7 @@ Every page is pre-rendered to HTML at build time, once per locale. Consequences:
 - **No visible text hard-coded in JSX** (an owner requirement).
 - **Getters are the seams:** content arrays are private, and only `getX(locale)` is exported. Getters sort, resolve `Text` with `tr`/`trList`, and return a plain resolved type (`Source` type for authoring vs output type for pages, derived with `Omit<> & {}`).
 - **View models** resolve everything a complex component needs: `getMapView(locale)` → `MapView`, `getResumeView(locale)` (async) → `ResumeView`. Components then only draw.
-- **Adapters:** each line page maps its own data into the generic `Stop` type for `LinePage`. The same idea is behind `entriesByLine` in `resume-view.ts`.
+- **Adapters:** each line page maps its own data into the generic `Stop` type for `LinePage`. The same idea is behind `entriesBySection` in `resume-view.ts`.
 - **Dates are stored raw** (`'YYYY-MM'`, `end: null` = current) and formatted at display time with `Intl.DateTimeFormat` (`lib/format.ts`, UTC to avoid off-by-one months).
 
 ### 5.3 Dependency direction
@@ -139,7 +140,7 @@ Everything else is a Server Component, rendered to HTML at build time.
 - **Stops look the same everywhere:** idle stops are filled with the line color; active/open stops are white with a dark outline.
 - **`metroBlue` (#007ec5)** is the header/footer background. The header is `sticky top-0 z-50`, and `html { scroll-padding-top: 7rem }` keeps anchor targets visible below it.
 - Line pages: a vertical track (`border-l-8` in line color) with `<details>` stops.
-- Resume: the same badges and colored rules, condensed onto A4.
+- **Resume:** its own look, taken from the owner's PDF. Four **skill lines** (`content/skill-lines.ts`): web, games, cs, art, with tokens `--skill-*`. They are unrelated to the three site lines above. Banner, tabs and rules use `--resume-blue` (#123a8c). Stations are square letter badges.
 
 ### 5.6 The subway map (home page)
 
@@ -172,10 +173,16 @@ Everything else is a Server Component, rendered to HTML at build time.
 ### 5.8 Resume
 
 - A white A4 "sheet" on screen, matching print. On screens narrower than A4, `ResumeScaler` and the `.resume-*` rules in `globals.css` scale it down; nothing reflows.
-- `@page { size: A4; margin: 4mm }`.
+- **One A4 page per language.** The page is full, so check the print preview in both languages after any content change. `resume-fit.test.ts` warns early when descriptions grow too long.
+- **The rail** is the bundle of skill lines in the left margin. It is computed from each entry's `skillLines`, so adding or hiding an entry re-routes the lines.
+  - `lib/resume-rail.ts` (pure, tested) decides which lane each line uses in every row, and holds the vocabulary (lane, platform, switch) and the sizes.
+  - `resume-view.ts` drops hidden entries, calls `buildRail` and attaches one `RailRow` to each entry.
+  - Each entry draws the rail from its own top to the next entry's top (`RailSegment`): a straight SVG that stretches, and a fixed-height switch at the bottom. No measuring, so no client JS.
+  - Space between rows must be **padding, never margin**, or the lines break.
+  - The last entry of a section also draws the rail beside the next heading, so `SectionTab` must stay `HEADING_HEIGHT` tall.
+- **Printing:** the sheet uses its own `@page resume { margin: 0 }` for the edge-to-edge banner. Other pages keep the 4mm margin. `[print-color-adjust:exact]` is set once, on the sheet.
 - Light tokens forced in `@media print`; header/footer hidden with `print:hidden`.
-- `[print-color-adjust:exact]` only on colored accents.
-- `break-inside-avoid` on entries.
+- Its three fonts are loaded in `resume/page.tsx`, so other pages don't download them.
 - URLs are shown in readable form for paper.
 
 ### 5.9 Contact
@@ -196,7 +203,7 @@ Everything else is a Server Component, rendered to HTML at build time.
 
 - **Branches:** `type/short-description` (`feat/`, `fix/`, `chore/`, `docs/`; milestone branches like `m8/localization`). Commit messages use Conventional Commits (`feat(web): …`). One PR per milestone or sub-milestone; never push to `main`.
 - **Tailwind:** always write **complete class names** (`'bg-line-p'`, never `` `bg-line-${x}` ``), and use lookup objects/records to choose classes. Line-related classes are typed as literal unions in `lines.ts`.
-- **`Record<Id, …>`** is used deliberately for exhaustiveness (`lines`, `entriesByLine`, `labelPlacement`, `Text` per locale): adding a new id forces every place to handle it.
+- **`Record<Id, …>`** is used deliberately for exhaustiveness (`lines`, `entriesBySection`, `labelPlacement`, `Text` per locale): adding a new id forces every place to handle it.
 - **`as const satisfies readonly T[]`** for content arrays; getters return the widened type.
 - **Use `import type`** for type-only imports (several places still miss it; fix when touched).
 - **Tests:** test pure logic (`format`, `map-geometry`) and **data contracts** (`map.test.ts`, `media.test.ts`, `messages.test.ts`). Prove new tests can fail by breaking the data once.

@@ -6,9 +6,10 @@ export type ProfileSource = {
 	name: string;
 	photo: Omit<GalleryImage, 'alt'>;
 	location: Text;
+	citizenship: Text; //CV only
 	initials: string;
 	headline: Text;
-	intro: Text;
+	intro: Text; //CV and home page
 	about: TextList;
 	skills: readonly string[];
 	languages: TextList;
@@ -19,9 +20,10 @@ export type ProfileSource = {
 	social: readonly { label: string; href: string }[];
 };
 
-export type Profile = Omit<ProfileSource, 'headline' | 'location' | 'intro' | 'about' | 'description' | 'languages'> & {
+export type Profile = Omit<ProfileSource, 'headline' | 'location' | 'citizenship' | 'intro' | 'about' | 'description' | 'languages'> & {
 	headline: string;
 	location: string;
+	citizenship: string;
 	intro: string;
 	about: readonly string[];
 	languages: readonly string[];
@@ -37,16 +39,20 @@ const profile = {
 	},
 	location: {
 		en: 'Lille, France',
-		fr: 'Lille, Hauts-de-France',
+		fr: 'Lille, France',
+	},
+	citizenship: {
+		en: 'EU citizen',
+		fr: 'Citoyen de l’UE',
 	},
 	initials: 'DF',
 	headline: {
-		en: 'Software Developer',
-		fr: 'Développement logiciel',
+		en: 'Full-Stack Software Developer',
+		fr: 'Développement logiciel full-stack',
 	},
 	intro: {
-		en: 'Software developer with full-stack experience and a background in visual and game development.',
-		fr: 'Développeur logiciel avec de l’expérience en développement full-stack et une formation en développement visuel et en conception de jeux vidéo.',
+		en: 'Sole full-time engineer at a fintech startup, responsible for engineering decisions and directing Codex agents. Built a published Chrome extension and a C++/OpenGL engine. Previously a game artist for nearly five years. French C1, English C2.',
+		fr: 'Seul ingénieur à temps plein d’une startup fintech : choix techniques et pilotage d’agents Codex. Auteur d’une extension Chrome et d’un moteur C++/OpenGL. Près de cinq ans comme artiste de jeux vidéo. Français C1, anglais C2.',
 	},
 	about: {
 		en: ['Currently based in Lille, France', '5 years of experience in game development'],
@@ -54,8 +60,8 @@ const profile = {
 	},
 	skills: ['TypeScript', 'React', 'Next.js', 'Node.js', 'JavaScript', 'PostgreSQL', 'Java', 'C/C++', 'C#', 'Unity', 'OpenGL'],
 	languages: {
-		en: ['English', 'Spanish', 'French', 'Japanese'],
-		fr: ['Anglais', 'Espagnol', 'Français', 'Japonais'],
+		en: ['Spanish (native)', 'English (C2)', 'French (C1)', 'Japanese (B1)'],
+		fr: ['Espagnol (langue maternelle)', 'anglais (C2)', 'français (C1)', 'japonais (B1)'],
 	},
 	description: {
 		en: 'Software Developer. Portfolio, projects and contact.',
@@ -77,6 +83,7 @@ export function getProfile(locale: Locale): Profile {
 		headline: tr(profile.headline, locale),
 		intro: tr(profile.intro, locale),
 		location: tr(profile.location, locale),
+		citizenship: tr(profile.citizenship, locale),
 		about: trList(profile.about, locale),
 		languages: trList(profile.languages, locale),
 		description: tr(profile.description, locale),

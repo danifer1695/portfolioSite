@@ -13,7 +13,7 @@ export function PrintButton({ label }: { label: string }) {
 			className="
 				absolute
 				left-[max(12px,calc(50%-105mm))]
-				-top-2
+				-top-5
 				z-10
 				size-12
 				-translate-1/2

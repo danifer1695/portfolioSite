@@ -24,5 +24,5 @@ export function formatDay(value: string, locale: string) {
 //formats time periods.
 //PresentLabel is a string saying 'Present', 'Presente', 'Maintenant'... changes depending on locale
 export function formatPeriod(start: string, end: string | null, locale: string, presentLabel: string) {
-	return `${formatMonth(start, locale)} - ${end ? formatMonth(end, locale) : presentLabel}`;
+	return `${formatMonth(start, locale)} – ${end ? formatMonth(end, locale) : presentLabel}`;
 }

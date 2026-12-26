@@ -17,6 +17,12 @@
 	--line-a: #00a651;
 	--line-t: #ffde00;
 
+	--skill-web: #0a6fc2;
+	--skill-games: #d9272e;
+	--skill-cs: #007a45;
+	--skill-art: #ffc800;
+	--resume-blue: #123a8c;
+
 	--info-fg: white;
 	--info-bg: #ffffff50;
 	--warning-fg: light-dark(#ddbc00, #ffde00);
@@ -38,6 +44,12 @@
 	margin: 4mm;
 }
 
+/*The resume's banner runs from edge to edge, so its page has no margin*/
+@page resume {
+	size: A4;
+	margin: 0;
+}
+
 /*Tur each variable into tailwind utilities*/
 @theme inline {
 	--color-background: var(--background);
@@ -52,6 +64,12 @@
 	--color-line-a: var(--line-a);
 	--color-line-t: var(--line-t);
 
+	--color-skill-web: var(--skill-web);
+	--color-skill-games: var(--skill-games);
+	--color-skill-cs: var(--skill-cs);
+	--color-skill-art: var(--skill-art);
+	--color-resume-blue: var(--resume-blue);
+
 	--color-info-fg: var(--info-fg);
 	--color-info-bg: var(--info-bg);
 	--color-warning-fg: var(--warning-fg);
@@ -61,6 +79,10 @@
 
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
+	/*Loaded in resume/page.tsx, so these only work on that page*/
+	--font-resume-name: var(--font-hammersmith-one);
+	--font-resume-text: var(--font-cabin);
+	--font-resume-sign: var(--font-overpass);
 }
 
 /*settings for CSS motion animations - for those without a reduced motion setting active*/
@@ -83,14 +105,21 @@
 	}
 }
 
-/*Resume: a fixed A4 sheet, scaled down when the screen is narrower. Screen only, so printing stays full size*/
+/*Resume: a fixed A4 sheet*/
+.resume-sheet {
+	page: resume;
+	width: 210mm;
+	/*Without the 1px, rounding can add a blank page*/
+	min-height: calc(297mm - 1px);
+}
+
+/*Scaled down when the screen is narrower. Screen only, so printing stays full size*/
 @media screen {
 	.resume-frame {
 		container-type: inline-size;
 	}
 
 	.resume-sheet {
-		width: 210mm;
 		margin-inline: auto;
 		transform-origin: top left;
 		/*The fallback only fits the first paint, and only where CSS can divide two lengths.
@@ -98,15 +127,6 @@
 		transform: scale(var(--resume-scale, min(1, calc(100cqw / 210mm))));
 		/*A transform keeps the original layout height: pull up what follows to close the gap*/
 		margin-bottom: calc((var(--resume-scale, 1) - 1) * var(--resume-height, 0px));
-	}
-
-	/*Narrow screens only, because the desktop layout is deliberately kept as it was.
-	  The padding stands in for the @page margin, so lines break where they do on paper.
-	  764px: Chrome rounds up the printable 202mm, and some lines only fit thanks to that*/
-	@container (width < 210mm) {
-		.resume-sheet {
-			padding: 4mm calc((210mm - 764px) / 2);
-		}
 	}
 }
 

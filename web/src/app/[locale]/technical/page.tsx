@@ -21,7 +21,7 @@ export default async function TechnicalPage({ params }: PageProps<'/[locale]/tec
 
 	const stops = getProjects(locale).map((project) => ({
 		slug: project.slug,
-		title: project.title,
+		title: `${project.title} - ${project.tagline}`,
 		subtitle: project.tech.join(', '),
 		period: project.year,
 		summary: project.summary,

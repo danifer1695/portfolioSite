@@ -1,23 +1,32 @@
 import { formatPeriod } from '@/lib/format';
-import type { Line, LineId } from './lines';
-import { lineIds, lines } from './lines';
+import { buildRail, type RailRow } from '@/lib/resume-rail';
+import type { LineId } from './lines';
 import { getProfessional } from './professional';
 import { getAcademic } from './academic';
 import { getProjects } from './projects';
 import type { Locale } from '@/i18n/routings';
 import { getTranslations } from 'next-intl/server';
-import { getProfile } from './profile';
+import { getProfile, type Profile } from './profile';
+import { getSkillLines, skillLineIds, type SkillLine, type SkillLineId } from './skill-lines';
 
-export type ResumeEntry = {
+//A new site section must be added here to appear on the CV
+const resumeSectionOrder = ['professional', 'technical', 'academics'] as const satisfies readonly LineId[];
+
+export type ResumeEntryView = {
 	id: string;
 	title: string;
 	subtitle: string;
-	period: string;
 	location?: string;
+	period: string;
+	tech?: readonly string[];
 	description?: string;
-	points: readonly string[];
-	features: boolean;
+	links?: readonly { label: string; href: string }[];
+	stops: readonly SkillLineId[]; //lines that stop at this entry
+	rail: RailRow<SkillLineId>; //every line that runs past it
 };
+
+//what the content files know about an entry. The rail also depends on the entries around it
+type EntryContent = Omit<ResumeEntryView, 'rail'>;
 
 export type ResumeContact = {
 	label: string;
@@ -28,19 +37,16 @@ export type ResumeContact = {
 export type ResumeSectionView = {
 	id: LineId;
 	heading: string;
-	line: Line;
-	entries: readonly ResumeEntry[];
+	entries: readonly ResumeEntryView[];
 };
 
-export type ResumeView = {
-	name: string;
-	headline: string;
+export type ResumeView = Pick<Profile, 'name' | 'photo' | 'headline' | 'intro' | 'location' | 'citizenship' | 'languages'> & {
 	contacts: readonly ResumeContact[];
-	sections: readonly ResumeSectionView[];
 	skillHeading: string;
-	skills: readonly string[];
+	skillLines: readonly SkillLine[];
+	departure: RailRow<SkillLineId>; //rail between the Skills block and the first entry
+	sections: readonly ResumeSectionView[];
 	languageHeading: string;
-	languages: readonly string[];
 };
 
 //remove https and www to make links readable on paper
@@ -51,57 +57,78 @@ export async function getResumeView(locale: Locale): Promise<ResumeView> {
 	const present = t('common.present');
 	const profile = getProfile(locale);
 
-	const entriesByLine: Record<LineId, () => readonly ResumeEntry[]> = {
+	//The rail must only see the entries that are shown, so hidden ones are dropped here
+	const entriesBySection: Record<LineId, () => readonly EntryContent[]> = {
 		professional: () =>
-			getProfessional(locale).map((job) => ({
-				id: job.slug,
-				title: job.role,
-				subtitle: job.company,
-				location: job.location,
-				period: formatPeriod(job.start, job.end, locale, present),
-				description: job.summary_short ?? job.summary[0],
-				points: job.highlights,
-				features: job.featResume,
-			})),
+			getProfessional(locale)
+				.filter((job) => job.featResume)
+				.map((job) => ({
+					id: job.slug,
+					title: job.role,
+					subtitle: job.company,
+					location: job.location,
+					period: formatPeriod(job.start, job.end, locale, present),
+					tech: job.tech,
+					description: job.summary_short ?? job.summary[0],
+					stops: job.skillLines,
+				})),
 		academics: () =>
-			getAcademic(locale).map((study) => ({
-				id: study.slug,
-				title: study.title,
-				subtitle: study.institution,
-				location: study.location,
-				period: formatPeriod(study.start, study.end, locale, present),
-				description: study.summary_short,
-				points: study.highlights,
-				features: study.featResume,
-			})),
+			getAcademic(locale)
+				.filter((study) => study.featResume)
+				.map((study) => ({
+					id: study.slug,
+					title: study.title,
+					subtitle: study.institution,
+					location: study.location,
+					period: formatPeriod(study.start, study.end, locale, present),
+					description: study.summary_short,
+					stops: study.skillLines,
+				})),
 		technical: () =>
-			getProjects(locale).map((proj) => ({
-				id: proj.slug,
-				title: proj.title,
-				subtitle: proj.tech.join(' - '),
-				period: proj.year,
-				description: proj.summary_short,
-				points: proj.highlights,
-				features: proj.featResume,
-			})),
+			getProjects(locale)
+				.filter((proj) => proj.featResume)
+				.toSorted((a, b) => a.resumeOrder - b.resumeOrder)
+				.map((proj) => ({
+					id: proj.slug,
+					title: proj.title,
+					subtitle: proj.tagline,
+					period: proj.year,
+					tech: proj.tech,
+					description: proj.summary_short,
+					links: proj.links,
+					stops: proj.skillLines,
+				})),
 	};
+
+	const sections = resumeSectionOrder
+		.map((id) => ({ id, heading: t(`lines.${id}.name`), entries: entriesBySection[id]() }))
+		.filter((section) => section.entries.length > 0);
+
+	const allEntries = sections.flatMap((section) => section.entries);
+	const { departure, rows } = buildRail(
+		allEntries.map((entry) => entry.stops),
+		skillLineIds.toReversed(), //the first line has the innermost arc, so it starts nearest the platform
+	);
 
 	return {
 		name: profile.name,
+		photo: profile.photo,
 		headline: profile.headline,
+		intro: profile.intro,
+		location: profile.location,
+		citizenship: profile.citizenship,
 		contacts: [
 			{ label: t('pages.contact.emailLabel'), text: profile.email, href: `mailto:${profile.email}` },
 			{ label: t('pages.contact.phoneLabel'), text: profile.phone, href: `tel:${profile.phone.replaceAll(' ', '')}` },
 			...profile.social.map((social) => ({ label: social.label, text: displayURL(social.href), href: social.href })),
 		],
-		sections: lineIds.map((id) => ({
-			id,
-			heading: t(`lines.${id}.name`),
-			line: lines[id],
-			entries: entriesByLine[id](),
-		})),
 		skillHeading: t('pages.resume.skills'),
-		skills: profile.skills,
+		skillLines: getSkillLines(locale),
+		departure,
+		sections: sections.map((section) => ({
+			...section,
+			entries: section.entries.map((entry) => ({ ...entry, rail: rows[allEntries.indexOf(entry)] })),
+		})),
 		languageHeading: t('pages.resume.languages'),
 		languages: profile.languages,
 	};
