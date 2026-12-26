@@ -12,6 +12,7 @@ export type Line = {
 };
 
 //Record<LineId, Line> forces an entry for every id.
+//Hover darkens the color instead of fading it: white text on a faded red or green falls below 4.5:1 contrast
 export const lines: Record<LineId, Line> = {
 	professional: {
 		code: 'W',

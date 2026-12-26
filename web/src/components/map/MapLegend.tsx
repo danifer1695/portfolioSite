@@ -54,7 +54,7 @@ export function MapLegend({
 							<span
 								className={cn(
 									'flex size-10 items-center justify-center rounded-full font-bold',
-									'group-hover:ring-2', //the link takes the badge's color on hover
+									'group-hover:ring-2', //on hover the link turns the badge's color, so a ring in the text color keeps the badge visible
 									lines[id].bgClass,
 									lines[id].textClass,
 								)}

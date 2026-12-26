@@ -138,9 +138,9 @@ Everything else is a Server Component, rendered to HTML at build time.
 
 - **Three lines.** Ids are `professional`, `academics`, `technical`; codes are currently **W** (work), **A**, **P** (projects). Colors are tokens `--line-p` (red, professional), `--line-a` (green), `--line-t` (yellow, technical). The token names predate the code change.
 - **Stops look the same everywhere:** idle stops are filled with the line color; active/open stops are white with a dark outline.
-- **One palette, taken from the resume:** `--metroBlue` (navy), `--skill-*` and `--ink*` in `globals.css` hold the hex values, and the line, accent, warning and error tokens refer to them. Text on yellow is black.
+- **One palette, taken from the resume:** `--metroBlue` (navy), `--palette-*` (blue, red, green, yellow) and `--ink*` (dark text) in `globals.css` hold the hex values. The line, skill, accent, warning and error tokens refer to them. Text on yellow is black.
 - **Focus ring:** `--focus-ring` is navy on light pages and yellow on dark ones. A navy surface overrides it with `[--focus-ring:var(--accent)]`.
-- **`metroBlue` (#123a8c)** is the header/footer background. The header is `sticky top-0 z-50`, and `html { scroll-padding-top: 7rem }` keeps anchor targets visible below it.
+- **`metroBlue`** is the background of the header, footer, home hero, legend title and resume banner. The header is `sticky top-0 z-50`, and `html { scroll-padding-top: 7rem }` keeps anchor targets visible below it.
 - Line pages: a vertical track (`border-l-8` in line color) with `<details>` stops.
 - **Resume:** its own look, taken from the owner's PDF. Four **skill lines** (`content/skill-lines.ts`): web, games, cs, art, with tokens `--skill-*`. The three site lines above borrow three of these colors, but are otherwise unrelated. Banner, tabs and rules use `--metroBlue`. Stations are square letter badges.
 

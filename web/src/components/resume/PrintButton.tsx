@@ -8,9 +8,9 @@ export function PrintButton({ label }: { label: string }) {
 		<Button
 			onClick={() => window.print()}
 			aria-label={label}
-			//Centered on the sheet's corner (105mm is half of A4's width). The 12px minimum keeps it
-			//on screen when the sheet fills the width, and the raised position on small screens keeps it off the photo.
-			//The 'ring' puts the page color behind the focus outline, which crosses the sheet's navy banner
+			//- left: centered on the sheet's corner (105mm is half of A4's width), at least 12px from the screen's edge
+			//- top: raised on small screens, to stay off the photo
+			//- ring: page color behind the focus outline, which crosses the sheet's navy banner
 			className="
 				absolute
 				left-[max(12px,calc(50%-105mm))]
