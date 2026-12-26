@@ -18,7 +18,9 @@ export function formatMonth(value: string, locale: string) {
 //transform '2027-01-10' into 'January 10, 2027'
 export function formatDay(value: string, locale: string) {
 	const [year, month, day] = value.split('-').map(Number);
-	return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
+	const text = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
+	//French writes "1er" for the first of a month, but Intl gives a plain "1"
+	return locale === 'fr' ? text.replace(/^1 /, '1er ') : text;
 }
 
 //formats time periods.

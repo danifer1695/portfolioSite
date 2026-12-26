@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import fr from '../../messages/fr.json';
 import { buildJourneyMessage, parseJourney, toJourneyQuery, type Journey } from './journey';
 
 const skills = ['React', 'C/C++', 'C#'];
@@ -35,5 +36,13 @@ describe('buildJourneyMessage', () => {
 
 	it('joins skills naturally', () => {
 		expect(buildJourneyMessage({ ...empty, skills: ['React', 'C#'] }, t, 'en')).toContain('needSkills(React and C#).');
+	});
+
+	it('follows French typography with the real French texts', () => {
+		const texts: Record<string, string> = fr.pages.contact.journey;
+		const tFr = (key: string, values: Record<string, string> = {}) => texts[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+		const message = buildJourneyMessage({ ...empty, from: '2027-03-01', to: '2027-06-30' }, tFr, 'fr');
+		expect(message).toContain('du 1er mars 2027 au 30 juin 2027.');
+		expect(message).toContain('à bientôt\u00a0!');
 	});
 });

@@ -42,7 +42,7 @@ web/
   wrangler.jsonc      Worker "portfolio-web": assets ./out, route danifer.dev/*, 404-page handling
   src/
     app/              layout.tsx (pass-through), page.tsx (language-choice fallback), not-found.tsx (bilingual, own <html>),
-                      globals.css, [locale]/{layout,page}.tsx, [locale]/{professional,academics,technical,resume,contact}/page.tsx
+                      globals.css, fonts.ts (the resume's fonts), [locale]/{layout,page}.tsx, [locale]/{professional,academics,technical,resume,contact}/page.tsx
     i18n/             routings.ts, request.ts, navigation.ts, locale.ts (initLocale), i18n.ts (Text/tr), metadata.ts (alternatesFor)
     content/          lines.ts, skill-lines.ts, map.ts, map-view.ts, resume-view.ts, professional.ts, academic.ts, projects.ts,
                       profile.ts, navigation.ts, media.ts, (*.test.ts contract tests), ui.ts (legacy: delete when unused)
@@ -52,9 +52,10 @@ web/
       line/           LinePage, LineTrack, StopCard, Gallery, OpenStopFromId (client), types.ts
       resume/         ResumeSheet, ResumeHeader, ResumeSkills, SectionTab, ResumeSection, ResumeEntry,
                       RailSegment, Station, ResumeScaler (client), PrintButton (client)
-      contact/        ContactForm (client)
-      ui/             button, container, externalLink
-    lib/              cn.ts, styles.ts (focusRing), format.ts (formatMonth/formatPeriod), map-geometry.ts, resume-rail.ts (+ tests)
+      contact/        ContactForm (client; draws FormLine, FormStop, Stop, SentMessage), CheckMessageLink (client),
+                      ContactList, CopyButton (client)
+      ui/             button, container, externalLink, MessageBox, SignTab (navy section tab with an icon)
+    lib/              cn.ts, styles.ts (focusRing), format.ts (formatMonth/formatDay/formatPeriod), contact-form.ts (field checks), journey.ts, map-geometry.ts, resume-rail.ts (+ tests)
     global.d.ts       next-intl AppConfig augmentation (type-safe message keys, en.json is the reference)
 api/
   wrangler.jsonc      Worker "portfolio-api": route danifer.dev/api/*, workers_dev false, vars.CONTACT_TO,
@@ -130,7 +131,9 @@ Every page is pre-rendered to HTML at build time, once per locale. Consequences:
 - `OpenStopFromId` (opens `<details>` from the URL hash)
 - `PrintButton` (`window.print()`)
 - `ResumeScaler` (measures the resume sheet and scales it to the screen)
-- `ContactForm`
+- `ContactForm` (and the form parts it imports)
+- `CheckMessageLink` (reads the URL: only prefilled visits get the banner's button)
+- `CopyButton` (clipboard)
 
 Everything else is a Server Component, rendered to HTML at build time.
 
@@ -140,7 +143,8 @@ Everything else is a Server Component, rendered to HTML at build time.
 - **Stops look the same everywhere:** idle stops are filled with the line color; active/open stops are white with a dark outline.
 - **One palette, taken from the resume:** `--metroBlue` (navy), `--palette-*` (blue, red, green, yellow) and `--ink*` (dark text) in `globals.css` hold the hex values. The line, skill, accent, warning and error tokens refer to them. Text on yellow is black.
 - **Focus ring:** `--focus-ring` is navy on light pages and yellow on dark ones. A navy surface overrides it with `[--focus-ring:var(--accent)]`.
-- **`metroBlue`** is the background of the header, footer, home hero, legend title and resume banner. The header is `sticky top-0 z-50`, and `html { scroll-padding-top: 7rem }` keeps anchor targets visible below it.
+- **`metroBlue`** is the background of the header, footer, home hero, legend title, and the resume and contact banners. The header is `sticky top-0 z-50`, and `html { scroll-padding-top: 7rem }` keeps anchor targets visible below it.
+- **Contact page:** the resume's look, with a dark version. It uses the tokens `--ground`, `--panel`, `--heading`, `--rule`, `--field-border` and `--route`, and `SignTab` for headings. The resume keeps its own `SectionTab`, whose size is tied to the rail.
 - Line pages: a vertical track (`border-l-8` in line color) with `<details>` stops.
 - **Resume:** its own look, taken from the owner's PDF. Four **skill lines** (`content/skill-lines.ts`): web, games, cs, art, with tokens `--skill-*`. The three site lines above borrow three of these colors, but are otherwise unrelated. Banner, tabs and rules use `--metroBlue`. Stations are square letter badges.
 
@@ -184,13 +188,16 @@ Everything else is a Server Component, rendered to HTML at build time.
   - The last entry of a section also draws the rail beside the next heading, so `SectionTab` must stay `HEADING_HEIGHT` tall.
 - **Printing:** the resume page uses its own `@page resume { margin: 0 }` for the edge-to-edge banner. `page: resume` is set on the root element, not the sheet, because a change of page type forces a page break. Other pages keep the 4mm margin. `[print-color-adjust:exact]` is set once, on the sheet.
 - Light tokens forced in `@media print`; header/footer hidden with `print:hidden`.
-- Its three fonts are loaded in `resume/page.tsx`, so other pages don't download them.
+- Its three fonts are in `app/fonts.ts`. Only the resume and contact pages import them (`resumeFonts`), so other pages don't download them.
 - URLs are shown in readable form for paper.
 
 ### 5.9 Contact
 
 - **Request pipeline:** browser → `POST /api/contact` (same origin) → body limit → rate limit per `cf-connecting-ip` → Zod → honeypot → Resend.
 - The API returns **error codes**; the UI maps them to translated strings.
+- **The form checks its fields before sending** (`lib/contact-form.ts`). These rules mirror `contactSchema` in `api/src/contact.ts`, so change both together.
+- **The form is a line:** each field is a stop (empty, active, valid or wrong), and the line ends at the Send button. `FormLine` draws it as one CSS bar. Its end is measured from the bottom, so the Send button must stay the last child, with a fixed height (`--line-end` is half of it).
+- **Prefilled visits:** the home page's journey box passes its values in the URL, and `lib/journey.ts` turns them into the message. After sending, the form removes them from the URL.
 - The visitor's email is sent as `reply_to`; `from` is `contact@danifer.dev`.
 - **Local dev:** web on :3000 and API on :8787. `NEXT_PUBLIC_API_BASE` in `web/.env.development`; CORS enabled only when `ALLOWED_DEV_ORIGIN` is set (`.dev.vars`).
 

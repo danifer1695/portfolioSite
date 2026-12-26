@@ -24,6 +24,14 @@
 	/*Navy is too dark on a dark page. Navy surfaces override this with the accent*/
 	--focus-ring: light-dark(var(--metroBlue), var(--accent));
 
+	/*For pages with the resume's look (contact). Unlike the resume sheet, they follow dark mode*/
+	--ground: light-dark(#eceef2, #090c17);
+	--panel: light-dark(#ffffff, #141a2e);
+	--heading: light-dark(var(--metroBlue), #b9ccff);
+	--rule: light-dark(var(--metroBlue), #4d78d8);
+	--field-border: light-dark(#7b83a3, #7f8ab0);
+	--route: light-dark(var(--metroBlue), #7da2f5);
+
 	--line-p: var(--palette-red);
 	--line-a: var(--palette-green);
 	--line-t: var(--palette-yellow);
@@ -77,6 +85,13 @@
 	--color-muted-md: var(--muted-md);
 	--color-border: var(--border);
 
+	--color-ground: var(--ground);
+	--color-panel: var(--panel);
+	--color-heading: var(--heading);
+	--color-rule: var(--rule);
+	--color-field-border: var(--field-border);
+	--color-route: var(--route);
+
 	--color-line-p: var(--line-p);
 	--color-line-a: var(--line-a);
 	--color-line-t: var(--line-t);
@@ -95,10 +110,21 @@
 
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
-	/*Loaded in resume/page.tsx, so these only work on that page*/
+	/*These only work inside an element with the resumeFonts class (app/fonts.ts)*/
 	--font-resume-name: var(--font-hammersmith-one);
 	--font-resume-text: var(--font-cabin);
 	--font-resume-sign: var(--font-overpass);
+
+	/*Contact form: the pulse that runs along the line while sending. 6% is the pulse's height, set in FormLine.tsx*/
+	--animate-line-pulse: line-pulse 1.8s linear infinite;
+	@keyframes line-pulse {
+		from {
+			transform: translateY(-6%);
+		}
+		to {
+			transform: translateY(100%);
+		}
+	}
 }
 
 /*settings for CSS motion animations - for those without a reduced motion setting active*/
@@ -177,4 +203,11 @@ html {
 body {
 	background: var(--background);
 	color: var(--foreground);
+}
+
+/*On the body, so that it also fills the space below a short page. Screen only, so printing stays white*/
+@media screen {
+	body:has(.sign-page) {
+		background: var(--ground);
+	}
 }

@@ -68,22 +68,49 @@
 		},
 		"contact": {
 			"title": "Contact",
-			"intro": "Envie de me contacter ? Vous pouvez me joindre grâce aux coordonnées ci-dessous, ou en remplissant le formulaire de contact.",
+			"heading": "Contacter {name}",
+			"checkMessage": "Vérifier et envoyer votre message",
+			"direct": "Me contacter directement",
 			"emailLabel": "E-mail",
 			"phoneLabel": "Téléphone",
+			"resumeNote": "Une page, imprimable",
+			"copy": "Copier",
+			"copied": "Copié",
 			"form": {
+				"title": "Envoyer un message",
+				"readyTitle": "Votre message est prêt",
+				"readyHint": "Ajoutez votre nom et votre e-mail, puis envoyez.",
 				"name": "Nom",
 				"email": "E-mail",
-				"company": "Entreprise (facultatif)",
+				"company": "Entreprise",
+				"optional": "(facultatif)",
 				"message": "Message",
 				"submit": "Envoyer",
 				"sending": "Envoi en cours…",
-				"success": "Merci ! Votre message a bien été envoyé. Je vous répondrai prochainement.",
+				"destination": "Arrive directement dans ma boîte mail, à Lille.",
+				"problems": {
+					"missing": "Veuillez remplir ce champ.",
+					"incompleteEmail": "Saisissez une adresse complète, comme nom@example.com.",
+					"shortMessage": "Écrivez au moins {min} caractères."
+				},
+				"parts": {
+					"name": "votre nom",
+					"email": "votre adresse e-mail",
+					"message": "votre message"
+				},
 				"errors": {
-					"invalid": "Veuillez vérifier les champs et réessayer.",
-					"rate_limited": "Trop de messages envoyés. Veuillez patienter une minute et réessayer.",
-					"generic": "Une erreur s’est produite. Veuillez réessayer ou m’écrire directement par e-mail."
+					"fields": "Vérifiez {fields}, puis renvoyez.",
+					"invalid": "Veuillez vérifier les champs et réessayer, ou m’écrire directement :",
+					"rate_limited": "Trop de messages envoyés. Veuillez patienter une minute et réessayer, ou m’écrire directement :",
+					"generic": "Une erreur s’est produite. Veuillez réessayer ou m’écrire directement :"
 				}
+			},
+			"sent": {
+				"title": "Message envoyé",
+				"thanks": "Merci, {name} !",
+				"body": "Votre message a bien été envoyé. Je vous répondrai prochainement.",
+				"resume": "Voir mon CV",
+				"again": "Écrire un autre message"
 			},
 			"journey": {
 				"greeting": "Bonjour Daniel,",
@@ -93,7 +120,7 @@
 				"fromTo": "pour un projet du {from} au {to}",
 				"from": "pour un projet à partir du {from}",
 				"to": "pour un projet jusqu’au {to}",
-				"closing": "Merci, à bientôt!"
+				"closing": "Merci, à bientôt !"
 			}
 		},
 		"notFound": {

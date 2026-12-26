@@ -68,22 +68,49 @@
 		},
 		"contact": {
 			"title": "Contact",
-			"intro": "Want to reach out? you can contact me using the coordinates below, or by filling in the contact form provided.",
+			"heading": "Contact {name}",
+			"checkMessage": "Check and send your message",
+			"direct": "Contact me directly",
 			"emailLabel": "Email",
 			"phoneLabel": "Phone",
+			"resumeNote": "One page, printable",
+			"copy": "Copy",
+			"copied": "Copied",
 			"form": {
+				"title": "Send a message",
+				"readyTitle": "Your message is ready",
+				"readyHint": "Add your name and email, then send.",
 				"name": "Name",
 				"email": "Email",
-				"company": "Company (optional)",
+				"company": "Company",
+				"optional": "(optional)",
 				"message": "Message",
 				"submit": "Send",
 				"sending": "Sending…",
-				"success": "Thanks! Your message has been sent. I’ll get back to you soon.",
+				"destination": "Goes straight to my inbox in Lille.",
+				"problems": {
+					"missing": "Please fill in this field.",
+					"incompleteEmail": "Enter a full address, such as name@example.com.",
+					"shortMessage": "Write at least {min} characters."
+				},
+				"parts": {
+					"name": "name",
+					"email": "email address",
+					"message": "message"
+				},
 				"errors": {
-					"invalid": "Please check the fields and try again.",
-					"rate_limited": "Too many messages. Please wait a minute and try again.",
-					"generic": "Something went wrong. Please try again, or email me directly."
+					"fields": "Please check your {fields}, then send again.",
+					"invalid": "Please check the fields and try again, or email me directly:",
+					"rate_limited": "Too many messages. Please wait a minute and try again, or email me directly:",
+					"generic": "Something went wrong. Please try again, or email me directly:"
 				}
+			},
+			"sent": {
+				"title": "Message sent",
+				"thanks": "Thanks, {name}!",
+				"body": "Your message has been sent. I’ll get back to you soon.",
+				"resume": "See my resume",
+				"again": "Write another message"
 			},
 			"journey": {
 				"greeting": "Hello Daniel,",
