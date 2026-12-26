@@ -1,4 +1,4 @@
-import { ResumeSectionView } from '@/content/resume-view';
+import type { ResumeSectionView } from '@/content/resume-view';
 import { cn } from '@/lib/cn';
 
 export function ResumeSection({ section, className }: { section: ResumeSectionView; className?: string }) {
@@ -37,6 +37,7 @@ export function ResumeSection({ section, className }: { section: ResumeSectionVi
 				rounded-full
 				text-neutral-500
 				[print-color-adjust:exact]
+				break-after-avoid
 				`,
 					line.bgClass,
 					line.textClass,

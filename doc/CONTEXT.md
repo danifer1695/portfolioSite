@@ -50,7 +50,7 @@ web/
       layout/         Header, Footer, SkipLink, NavLink (client), LocaleSwitcher (client)
       map/            SubwayMap (client island), MapLegend, MapLine, MapStation, MapInterchange
       line/           LinePage, LineTrack, StopCard, Gallery, OpenStopFromId (client), types.ts
-      resume/         ResumeSheet, ResumeSection, PrintButton (client)
+      resume/         ResumeSheet, ResumeSection, ResumeScaler (client), PrintButton (client)
       contact/        ContactForm (client)
       ui/             button, container, externalLink
     lib/              cn.ts, styles.ts (focusRing), format.ts (formatMonth/formatPeriod), map-geometry.ts (+ tests)
@@ -128,6 +128,7 @@ Every page is pre-rendered to HTML at build time, once per locale. Consequences:
 - `SubwayMap` (and everything it imports): hover/focus state
 - `OpenStopFromId` (opens `<details>` from the URL hash)
 - `PrintButton` (`window.print()`)
+- `ResumeScaler` (measures the resume sheet and scales it to the screen)
 - `ContactForm`
 
 Everything else is a Server Component, rendered to HTML at build time.
@@ -170,8 +171,8 @@ Everything else is a Server Component, rendered to HTML at build time.
 
 ### 5.8 Resume
 
-- A white A4 "sheet" on screen, matching print.
-- `@page { size: A4; margin: 12mm }`.
+- A white A4 "sheet" on screen, matching print. On screens narrower than A4, `ResumeScaler` and the `.resume-*` rules in `globals.css` scale it down; nothing reflows.
+- `@page { size: A4; margin: 4mm }`.
 - Light tokens forced in `@media print`; header/footer hidden with `print:hidden`.
 - `[print-color-adjust:exact]` only on colored accents.
 - `break-inside-avoid` on entries.
