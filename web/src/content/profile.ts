@@ -47,8 +47,8 @@ const profile = {
 	},
 	initials: 'DF',
 	headline: {
-		en: 'Full-Stack Software Developer',
-		fr: 'Développement logiciel full-stack',
+		en: 'Software Developer',
+		fr: 'Développeur logiciel',
 	},
 	intro: {
 		en: 'Sole full-time engineer at a fintech startup, responsible for engineering decisions and directing Codex agents. Built a published Chrome extension and a C++/OpenGL engine. Previously a game artist for nearly five years. French C1, English C2.',
