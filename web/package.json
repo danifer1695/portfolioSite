@@ -13,10 +13,10 @@
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",
-		"lucide-react": "^1.94.0",
+		"lucide-react": "^1.96.0",
 		"motion": "^15.0.3",
 		"next": "16.5.3",
-		"next-intl": "^4.17.4",
+		"next-intl": "^4.17.5",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"tailwind-merge": "^3.7.3"
@@ -31,6 +31,6 @@
 		"tailwindcss": "^4",
 		"typescript": "^5",
 		"vitest": "^4.1.12",
-		"wrangler": "^4.176.0"
+		"wrangler": "^4.177.0"
 	}
 }
